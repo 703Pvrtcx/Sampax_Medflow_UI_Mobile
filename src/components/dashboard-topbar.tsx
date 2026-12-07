@@ -11,6 +11,7 @@ import {
 } from "react-native";
 
 import { mockRoles, useMockUser } from "@/components/mock-user-context";
+import { ReceptionistFontSizes } from "@/constants/theme";
 
 export function DashboardTopBar() {
   const { name, initials, role, setRole } = useMockUser();
@@ -27,8 +28,8 @@ export function DashboardTopBar() {
           <View style={styles.logoHorizontal} />
         </View>
         <View>
-          <Text style={styles.brandName}>MedFlow</Text>
-          <Text style={styles.brandSubtitle}>
+          <Text style={[styles.brandName, role === "Receptionist" && styles.receptionistBrandName]}>MedFlow</Text>
+          <Text style={[styles.brandSubtitle, role === "Receptionist" && styles.receptionistCaption]}>
             Healthcare Management Platform
           </Text>
         </View>
@@ -42,7 +43,7 @@ export function DashboardTopBar() {
         >
           <Text style={styles.searchIcon}>⌕</Text>
           {!isMobile && (
-            <Text style={styles.search}>
+            <Text style={[styles.search, role === "Receptionist" && styles.receptionistCaption]}>
               Search patients, claims, records...
             </Text>
           )}
@@ -57,7 +58,11 @@ export function DashboardTopBar() {
             <View style={styles.avatar}>
               <Text style={styles.avatarText}>{initials}</Text>
             </View>
-            <Text style={[styles.userName, isMobile && styles.userNameMobile]}>
+            <Text style={[
+              styles.userName,
+              isMobile && styles.userNameMobile,
+              role === "Receptionist" && styles.receptionistCaption,
+            ]}>
               {name}
             </Text>
           </View>
@@ -71,8 +76,8 @@ export function DashboardTopBar() {
       >
         <View style={styles.modalBackdrop}>
           <View style={styles.roleModal}>
-            <Text style={styles.modalTitle}>Mock signed-in user</Text>
-            <Text style={styles.roleHint}>Select a role to preview its workspace.</Text>
+            <Text style={[styles.modalTitle, role === "Receptionist" && styles.receptionistModalTitle]}>Mock signed-in user</Text>
+            <Text style={[styles.roleHint, role === "Receptionist" && styles.receptionistCaption]}>Select a role to preview its workspace.</Text>
             {mockRoles.map((option) => (
               <Pressable
                 key={option}
@@ -91,6 +96,7 @@ export function DashboardTopBar() {
                 <Text
                   style={[
                     styles.roleOptionText,
+                    role === "Receptionist" && styles.receptionistCaption,
                     role === option && styles.roleOptionTextSelected,
                   ]}
                 >
@@ -174,6 +180,8 @@ const styles = StyleSheet.create({
   logoHorizontal: { width: 17, height: 4, backgroundColor: "#0a4fa8" },
   brandName: { color: "#193553", fontSize: 14, fontWeight: "800" },
   brandSubtitle: { color: "#8294a8", fontSize: 7, marginTop: 2 },
+  receptionistBrandName: { fontSize: 16 },
+  receptionistCaption: { fontSize: ReceptionistFontSizes.caption },
   accountArea: { flexDirection: "row", alignItems: "center", gap: 22 },
   accountAreaMobile: { gap: 8 },
   searchButton: {
@@ -247,6 +255,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   modalTitle: { color: "#193553", fontSize: 16, fontWeight: "800" },
+  receptionistModalTitle: { fontSize: ReceptionistFontSizes.section },
   roleHint: { color: "#8294a8", fontSize: 11, marginTop: 6, marginBottom: 12 },
   roleOption: {
     minHeight: 42,

@@ -13,7 +13,8 @@ import { DashboardSidebar } from "@/components/dashboard-sidebar";
 import { DashboardTopBar } from "@/components/dashboard-topbar";
 import { useMockUser } from "@/components/mock-user-context";
 import { PatientHome } from "@/components/patient-experience";
-import { FontSizes, Fonts, MaxContentWidth } from "@/constants/theme";
+import { FontSizes, Fonts, MaxContentWidth, ReceptionistFontSizes } from "@/constants/theme";
+import { useReceptionistData } from "@/hooks/use-receptionist-data";
 
 const DashboardTextSizes = {
   heading: FontSizes.heading,
@@ -31,7 +32,7 @@ const metrics = [
   ["Pending claims", "17", "Review claims"],
   ["Outstanding tasks", "6", "View tasks"],
 ];
-const appointments = [
+const sampleAppointments = [
   ["09:00", "Thandiwe Mokoena", "Consultation", "Checked in"],
   ["10:30", "Lerato Dlamini", "Follow-up", "Arrived"],
   ["12:00", "Patric Ndlovu", "Consultation", "Upcoming"],
@@ -98,11 +99,46 @@ export default function DashboardHome() {
 
 function StaffDashboardHome() {
   const { role, name } = useMockUser();
+  const { appointments, patients, conversations, tasks } = useReceptionistData();
   const { width } = useWindowDimensions();
   const isMobile = width < 760;
+  const isReceptionist = role === "Receptionist";
+  const todayKey = (() => {
+    const today = new Date();
+    return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  })();
+  const todayAppointments = appointments
+    .filter((appointment) => appointment.date === todayKey)
+    .map((appointment) => [
+      appointment.time,
+      appointment.patient,
+      appointment.type,
+      appointment.status,
+    ] as const);
+  const receptionistMetrics = [
+    ["Today’s appointments", String(todayAppointments.length), "View schedule"],
+    [
+      "Active patients",
+      String(patients.filter((patient) => patient.status === "Active").length),
+      "View patients",
+    ],
+    ["New messages", String(conversations.length), "View messages"],
+    [
+      "Outstanding tasks",
+      String(tasks.filter((task) => task.status !== "Done").length),
+      "View tasks",
+    ],
+  ] as const;
   const dashboardMetrics =
-    role === "Patient" ? metrics : roleMetrics[role];
+    role === "Receptionist"
+      ? receptionistMetrics
+      : role === "Patient"
+        ? metrics
+        : roleMetrics[role];
   const dashboardActions = role === "Patient" ? actions : roleActions[role];
+  const dashboardAppointments = role === "Receptionist"
+    ? todayAppointments
+    : sampleAppointments;
   return (
     <View style={styles.page}>
       <SafeAreaView style={styles.safeArea}>
@@ -116,10 +152,10 @@ function StaffDashboardHome() {
               isMobile && styles.containerMobile,
             ]}
           >
-            <Text style={styles.title}>
+            <Text style={[styles.title, isReceptionist && styles.receptionistTitle]}>
               {role === "Practice Admin" ? "Practice overview" : "Dashboard"}
             </Text>
-            <Text style={styles.subtitle}>
+            <Text style={[styles.subtitle, isReceptionist && styles.receptionistBody]}>
               Welcome back, {name}. Here’s what needs your attention today.
             </Text>
             <View
@@ -133,28 +169,28 @@ function StaffDashboardHome() {
                     isMobile && styles.metricCardMobile,
                   ]}
                 >
-                  <Text style={styles.metricLabel}>{label}</Text>
-                  <Text style={styles.metricValue}>{value}</Text>
-                  <Text style={styles.metricLink}>{link} →</Text>
+                  <Text style={[styles.metricLabel, isReceptionist && styles.receptionistCaption]}>{label}</Text>
+                  <Text style={[styles.metricValue, isReceptionist && styles.receptionistMetric]}>{value}</Text>
+                  <Text style={[styles.metricLink, isReceptionist && styles.receptionistCaption]}>{link} →</Text>
                 </Pressable>
               ))}
             </View>
             <View style={[styles.mainGrid, isMobile && styles.mainGridMobile]}>
               <View style={[styles.panel, isMobile && styles.panelMobile]}>
-                <Text style={styles.panelTitle}>Today’s appointments</Text>
-                {appointments.map(([time, name, type, status]) => (
+                <Text style={[styles.panelTitle, isReceptionist && styles.receptionistLabel]}>Today’s appointments</Text>
+                {dashboardAppointments.map(([time, name, type, status]) => (
                   <View key={time} style={styles.appointmentRow}>
-                    <Text style={styles.time}>{time}</Text>
+                    <Text style={[styles.time, isReceptionist && styles.receptionistCaption]}>{time}</Text>
                     <View style={styles.appointmentInfo}>
-                      <Text style={styles.patientName}>{name}</Text>
-                      <Text style={styles.appointmentType}>{type}</Text>
+                      <Text style={[styles.patientName, isReceptionist && styles.receptionistBody]}>{name}</Text>
+                      <Text style={[styles.appointmentType, isReceptionist && styles.receptionistCaption]}>{type}</Text>
                     </View>
-                    <Text style={styles.status}>{status}</Text>
+                    <Text style={[styles.status, isReceptionist && styles.receptionistCaption]}>{status}</Text>
                   </View>
                 ))}
               </View>
               <View style={[styles.panel, isMobile && styles.panelMobile]}>
-                <Text style={styles.panelTitle}>Quick actions</Text>
+                <Text style={[styles.panelTitle, isReceptionist && styles.receptionistLabel]}>Quick actions</Text>
                 <View
                   style={[
                     styles.actionGrid,
@@ -173,11 +209,11 @@ function StaffDashboardHome() {
                       <View style={styles.actionIcon} />
                       <View style={styles.actionCopy}>
                         <Text
-                          style={styles.actionTitle}
+                          style={[styles.actionTitle, isReceptionist && styles.receptionistBody]}
                         >
                           {title}
                         </Text>
-                        <Text style={styles.actionDetail}>
+                        <Text style={[styles.actionDetail, isReceptionist && styles.receptionistCaption]}>
                           {detail}
                         </Text>
                       </View>
@@ -211,6 +247,7 @@ const styles = StyleSheet.create({
     fontSize: DashboardTextSizes.heading,
     fontWeight: "700",
   },
+  receptionistTitle: { fontSize: ReceptionistFontSizes.heading },
   subtitle: {
     color: "#29435f",
     fontFamily: Fonts.sans,
@@ -218,6 +255,10 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     marginTop: 8,
     marginBottom: 24,
+  },
+  receptionistBody: {
+    fontSize: ReceptionistFontSizes.body,
+    lineHeight: 24,
   },
   metricGrid: {
     width: "100%",
@@ -250,6 +291,8 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     marginTop: 8,
   },
+  receptionistMetric: { fontSize: 32 },
+  receptionistCaption: { fontSize: ReceptionistFontSizes.caption },
   metricLink: {
     color: "#0a55b2",
     fontFamily: Fonts.sans,
@@ -280,6 +323,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     marginBottom: 8,
   },
+  receptionistLabel: { fontSize: ReceptionistFontSizes.section },
   appointmentRow: {
     minHeight: 64,
     flexDirection: "row",

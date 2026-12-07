@@ -60,5 +60,13 @@ export const FontSizes = {
   heading: 24,
 } as const;
 
+export const ReceptionistFontSizes = {
+  caption: 13,
+  body: 15,
+  label: 14,
+  section: 18,
+  heading: 28,
+} as const;
+
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 1100;

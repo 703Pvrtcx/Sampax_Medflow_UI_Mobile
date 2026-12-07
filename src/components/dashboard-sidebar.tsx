@@ -8,7 +8,7 @@ import {
     View,
 } from "react-native";
 
-import { FontSizes } from "@/constants/theme";
+import { FontSizes, ReceptionistFontSizes } from "@/constants/theme";
 import { useMockUser, type MockRole } from "@/components/mock-user-context";
 
 const staffMenuItems = [
@@ -131,6 +131,7 @@ export function DashboardSidebar({
               <Text
                 style={[
                   styles.menuLabel,
+                  role === "Receptionist" && styles.receptionistMenuLabel,
                   active === item && styles.menuLabelActive,
                 ]}
               >
@@ -143,8 +144,8 @@ export function DashboardSidebar({
 
       {(!isMobile || isOpen) && (
         <View style={styles.helpBox}>
-          <Text style={styles.helpTitle}>Need help?</Text>
-          <Text style={styles.helpText}>Support & knowledge centre</Text>
+          <Text style={[styles.helpTitle, role === "Receptionist" && styles.receptionistMenuLabel]}>Need help?</Text>
+          <Text style={[styles.helpText, role === "Receptionist" && styles.receptionistHelpText]}>Support & knowledge centre</Text>
         </View>
       )}
     </View>
@@ -216,6 +217,7 @@ const styles = StyleSheet.create({
   },
   menuDotActive: { backgroundColor: "#ffd21f" },
   menuLabel: { color: "#29435f", fontSize: FontSizes.body, fontWeight: "600" },
+  receptionistMenuLabel: { fontSize: ReceptionistFontSizes.label },
   menuLabelActive: { color: "#193553", fontWeight: "800" },
   helpBox: {
     backgroundColor: "#fff9dc",
@@ -226,4 +228,5 @@ const styles = StyleSheet.create({
   },
   helpTitle: { color: "#193553", fontSize: FontSizes.body, fontWeight: "800" },
   helpText: { color: "#8294a8", fontSize: FontSizes.caption, marginTop: 7 },
+  receptionistHelpText: { fontSize: ReceptionistFontSizes.caption },
 });

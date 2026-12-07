@@ -4,7 +4,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { DashboardSidebar } from "@/components/dashboard-sidebar";
 import { DashboardTopBar } from "@/components/dashboard-topbar";
-import { FontSizes, MaxContentWidth } from "@/constants/theme";
+import { useMockUser } from "@/components/mock-user-context";
+import { FontSizes, MaxContentWidth, ReceptionistFontSizes } from "@/constants/theme";
 
 export function DashboardSection({
   active,
@@ -19,6 +20,8 @@ export function DashboardSection({
   headerAction?: ReactNode;
   children?: ReactNode;
 }) {
+  const { role } = useMockUser();
+  const isReceptionist = role === "Receptionist";
   return (
     <View style={styles.page}>
       <SafeAreaView style={styles.safeArea}>
@@ -30,12 +33,12 @@ export function DashboardSection({
             contentContainerStyle={styles.contentContainer}
           >
             <View style={styles.contentInner}>
-              <View style={styles.titleRow}>
-                <Text style={styles.title}>{title}</Text>
+              <View style={[styles.titleRow, isReceptionist && styles.titleRowReceptionist]}>
+                <Text style={[styles.title, isReceptionist && styles.receptionistTitle]}>{title}</Text>
                 {headerAction}
               </View>
               {description ? (
-                <Text style={styles.description}>{description}</Text>
+                <Text style={[styles.description, isReceptionist && styles.receptionistDescription]}>{description}</Text>
               ) : null}
               {children ?? (
                 <View style={styles.emptyPanel}>
@@ -74,7 +77,10 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   title: { color: "#193553", fontSize: FontSizes.heading, fontWeight: "800" },
+  titleRowReceptionist: { minHeight: 44 },
+  receptionistTitle: { fontSize: ReceptionistFontSizes.heading },
   description: { color: "#29435f", fontSize: FontSizes.body, marginTop: 8 },
+  receptionistDescription: { fontSize: ReceptionistFontSizes.body, lineHeight: 22 },
   emptyPanel: {
     minHeight: 220,
     backgroundColor: "#ffffff",

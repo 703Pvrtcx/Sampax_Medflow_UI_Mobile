@@ -27713,3 +27713,56 @@
 {"_e":"metro:client_log","_t":1796661977437,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
 {"_e":"metro:client_log","_t":1796661977664,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
 {"_e":"metro:client_log","_t":1796661977696,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"root:init","_t":1796664749634,"format":"v0-jsonl","version":"57.0.27"}
+{"_e":"env:mode","_t":1796664749641,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1796664749651,"mode":"development","files":[],"env":{}}
+{"_e":"devserver:start","_t":1796664751962,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../..\\..\\src\\app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1796664756223,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1796664757874,"level":"warn","data":["Failed to download the latest version of React Native DevTools. Using a fallback version instead. Connect to the internet or check your network settings."]}
+{"_e":"expo:dev-tools-plugin:load","_t":1796664759142,"plugins":[]}
+{"_e":"metro:instantiate","_t":1796664799399,"atlas":false,"workers":3,"host":"::","port":8084}
+{"_e":"metro:bundling:started","_t":1796664810370,"id":"2","platform":"web","environment":null,"entry":"node_modules\\expo-router\\entry.js"}
+{"_e":"metro:bundling:done","_t":1796664821592,"id":"2","total":1350,"ms":11221.5117}
+{"_e":"metro:client_log","_t":1796664823396,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796664823398,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796664823717,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796664823968,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664823994,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664832817,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664832837,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664832985,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664833014,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664839539,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664839560,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664839669,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664839700,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664865072,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664865101,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664865214,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664865244,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:bundling:started","_t":1796664970018,"id":"6","platform":"web","environment":null,"entry":"node_modules\\expo-router\\entry.js"}
+{"_e":"metro:bundling:done","_t":1796664970550,"id":"6","total":1,"ms":531.2305}
+{"_e":"metro:client_log","_t":1796664972242,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796664972243,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796664972481,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796664972669,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664972698,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664983912,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664983943,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664984054,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796664984076,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"root:init","_t":1796666517131,"format":"v0-jsonl","version":"57.0.27"}
+{"_e":"env:mode","_t":1796666517135,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1796666517148,"mode":"development","files":[],"env":{}}
+{"_e":"devserver:start","_t":1796666519567,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../..\\..\\src\\app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1796666525447,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1796666530617,"level":"warn","data":["Failed to download the latest version of React Native DevTools. Using a fallback version instead. Connect to the internet or check your network settings."]}
+{"_e":"expo:dev-tools-plugin:load","_t":1796666531718,"plugins":[]}
+{"_e":"metro:instantiate","_t":1796666608271,"atlas":false,"workers":3,"host":"::","port":8085}
+{"_e":"metro:bundling:started","_t":1796666652527,"id":"2","platform":"web","environment":null,"entry":"node_modules\\expo-router\\entry.js"}
+{"_e":"metro:bundling:done","_t":1796666669802,"id":"2","total":1350,"ms":17273.8807}
+{"_e":"metro:client_log","_t":1796666673063,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796666673065,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796666673530,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796666673901,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796666673901,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}

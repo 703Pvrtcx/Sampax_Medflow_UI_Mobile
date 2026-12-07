@@ -6,120 +6,77 @@ import {
     ScrollView,
     StyleSheet,
     Text,
-    TextInput,
     useWindowDimensions,
     View,
 } from "react-native";
 
 import { DashboardSection } from "@/components/dashboard-section";
-
-type Message = { id: number; text: string; mine: boolean };
-type Conversation = {
-  id: number;
-  name: string;
-  preview: string;
-  messages: Message[];
-};
-
-const initialConversations: Conversation[] = [
-  {
-    id: 1,
-    name: "SAMPAX Medical Bureau",
-    preview: "Claim CLM-000251 update",
-    messages: [
-      {
-        id: 1,
-        text: "Good afternoon. Claim CLM-000251 has passed validation.",
-        mine: false,
-      },
-      {
-        id: 2,
-        text: "The claim has been submitted to the medical aid.",
-        mine: false,
-      },
-    ],
-  },
-  {
-    id: 2,
-    name: "Thandiwe Mokoena",
-    preview: "Appointment confirmation",
-    messages: [
-      {
-        id: 3,
-        text: "Your appointment is confirmed for tomorrow at 10:30.",
-        mine: false,
-      },
-    ],
-  },
-  {
-    id: 3,
-    name: "Dr. Ndlovu",
-    preview: "Referral query",
-    messages: [
-      { id: 4, text: "Could you send the latest referral notes?", mine: false },
-    ],
-  },
-  {
-    id: 4,
-    name: "MedFlow Support",
-    preview: "Integration support",
-    messages: [
-      { id: 5, text: "Your practice integration is active.", mine: false },
-    ],
-  },
-];
+import { useMockUser } from "@/components/mock-user-context";
+import { WorkspaceButton, WorkspaceInput } from "@/components/workspace-controls";
+import { receptionistApi } from "@/data/receptionist-store";
+import { useReceptionistData } from "@/hooks/use-receptionist-data";
+import { ReceptionistFontSizes } from "@/constants/theme";
 
 export default function MessagesScreen() {
+  const { role } = useMockUser();
+  const { conversations } = useReceptionistData();
+  const isReceptionist = role === "Receptionist";
   const { width } = useWindowDimensions();
   const isMobile = width < 760;
-  const [conversations, setConversations] = useState(initialConversations);
   const [selectedId, setSelectedId] = useState(1);
   const [draft, setDraft] = useState("");
   const [isComposing, setIsComposing] = useState(false);
   const [recipient, setRecipient] = useState("");
   const [firstMessage, setFirstMessage] = useState("");
   const [error, setError] = useState("");
+  const [isSending, setIsSending] = useState(false);
   const selected = conversations.find(
     (conversation) => conversation.id === selectedId,
   );
 
-  function sendMessage() {
+  async function sendMessage() {
     const text = draft.trim();
     if (!text || !selected) return;
-    setConversations((current) =>
-      current.map((conversation) =>
-        conversation.id === selectedId
-          ? {
-              ...conversation,
-              preview: text,
-              messages: [
-                ...conversation.messages,
-                { id: Date.now(), text, mine: true },
-              ],
-            }
-          : conversation,
-      ),
-    );
-    setDraft("");
+    setIsSending(true);
+    setError("");
+    try {
+      await receptionistApi.sendMessage(selectedId, text);
+      setDraft("");
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Unable to send message.",
+      );
+    } finally {
+      setIsSending(false);
+    }
   }
 
-  function startConversation() {
+  async function startConversation() {
     const name = recipient.trim();
     const text = firstMessage.trim();
     if (!name || !text) {
       setError("Enter a recipient and message.");
       return;
     }
-    const id = Date.now();
-    setConversations((current) => [
-      { id, name, preview: text, messages: [{ id, text, mine: true }] },
-      ...current,
-    ]);
-    setSelectedId(id);
-    setRecipient("");
-    setFirstMessage("");
-    setError("");
-    setIsComposing(false);
+    setIsSending(true);
+    try {
+      const created = await receptionistApi.createConversation(name, text);
+      setSelectedId(created.id);
+      setRecipient("");
+      setFirstMessage("");
+      setError("");
+      setIsComposing(false);
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Unable to start conversation.",
+      );
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
@@ -128,21 +85,26 @@ export default function MessagesScreen() {
       title="Messages"
       headerAction={
         <View style={styles.headerActions}>
-          <Pressable
-            accessibilityRole="button"
+          <WorkspaceButton
             accessibilityLabel="View notifications"
+            label="Notifications"
+            large={isReceptionist}
+            variant="secondary"
             onPress={() => router.navigate("/notifications")}
-            style={styles.secondaryButton}
-          >
-            <Text style={styles.secondaryButtonText}>Notifications</Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
+            style={[
+              styles.secondaryButton,
+              isReceptionist && styles.receptionistButton,
+            ]}
+          />
+          <WorkspaceButton
+            label="+ New message"
+            large={isReceptionist}
             onPress={() => setIsComposing(true)}
-            style={styles.primaryButton}
-          >
-            <Text style={styles.primaryButtonText}>+ New message</Text>
-          </Pressable>
+            style={[
+              styles.primaryButton,
+              isReceptionist && styles.receptionistButton,
+            ]}
+          />
         </View>
       }
     >
@@ -159,7 +121,7 @@ export default function MessagesScreen() {
             isMobile && styles.mobilePanel,
           ]}
         >
-          <Text style={styles.panelTitle}>Conversations</Text>
+          <Text style={[styles.panelTitle, isReceptionist && styles.receptionistLabel]}>Conversations</Text>
           <ScrollView contentContainerStyle={styles.conversationList}>
             {conversations.map((conversation) => (
               <Pressable
@@ -181,10 +143,10 @@ export default function MessagesScreen() {
                   ]}
                 />
                 <View style={styles.conversationCopy}>
-                  <Text numberOfLines={1} style={styles.conversationName}>
+                  <Text numberOfLines={1} style={[styles.conversationName, isReceptionist && styles.receptionistBody]}>
                     {conversation.name}
                   </Text>
-                  <Text numberOfLines={1} style={styles.conversationPreview}>
+                  <Text numberOfLines={1} style={[styles.conversationPreview, isReceptionist && styles.receptionistCaption]}>
                     {conversation.preview}
                   </Text>
                 </View>
@@ -200,7 +162,7 @@ export default function MessagesScreen() {
             isMobile && styles.mobilePanel,
           ]}
         >
-          <Text style={styles.panelTitle}>
+          <Text style={[styles.panelTitle, isReceptionist && styles.receptionistLabel]}>
             {selected?.name ?? "Conversation"}
           </Text>
           <ScrollView contentContainerStyle={styles.messageList}>
@@ -215,6 +177,7 @@ export default function MessagesScreen() {
                 <Text
                   style={[
                     styles.messageText,
+                    isReceptionist && styles.receptionistBody,
                     message.mine && styles.ownMessageText,
                   ]}
                 >
@@ -224,24 +187,30 @@ export default function MessagesScreen() {
             ))}
           </ScrollView>
           <View style={styles.composer}>
-            <TextInput
+            <WorkspaceInput
               accessibilityLabel="Write a secure message"
+              large={isReceptionist}
               onChangeText={setDraft}
               onSubmitEditing={sendMessage}
               placeholder="Type a secure message..."
-              placeholderTextColor="#8294a8"
               returnKeyType="send"
-              style={styles.messageInput}
+              style={[
+                styles.messageInput,
+                isReceptionist && styles.receptionistInput,
+              ]}
               value={draft}
             />
-            <Pressable
-              accessibilityRole="button"
+            <WorkspaceButton
               accessibilityLabel="Send message"
+              label="Send"
+              large={isReceptionist}
+              disabled={isSending || !draft.trim()}
               onPress={sendMessage}
-              style={styles.sendButton}
-            >
-              <Text style={styles.sendText}>Send</Text>
-            </Pressable>
+              style={[
+                styles.sendButton,
+                isReceptionist && styles.receptionistButton,
+              ]}
+            />
           </View>
         </View>
       </View>
@@ -254,30 +223,34 @@ export default function MessagesScreen() {
       >
         <View style={styles.backdrop}>
           <View style={styles.modal}>
-            <Text style={styles.modalTitle}>New message</Text>
-            <Text style={styles.label}>Recipient</Text>
-            <TextInput
+            <Text style={[styles.modalTitle, isReceptionist && styles.receptionistLabel]}>New message</Text>
+            <Text style={[styles.label, isReceptionist && styles.receptionistCaption]}>Recipient</Text>
+            <WorkspaceInput
               accessibilityLabel="Recipient"
+              large={isReceptionist}
               onChangeText={(value) => {
                 setRecipient(value);
                 setError("");
               }}
               placeholder="Patient or practice"
-              placeholderTextColor="#8294a8"
-              style={styles.input}
+              style={[styles.input, isReceptionist && styles.receptionistInput]}
               value={recipient}
             />
-            <Text style={styles.label}>Message</Text>
-            <TextInput
+            <Text style={[styles.label, isReceptionist && styles.receptionistCaption]}>Message</Text>
+            <WorkspaceInput
               accessibilityLabel="Message"
+              large={isReceptionist}
               multiline
               onChangeText={(value) => {
                 setFirstMessage(value);
                 setError("");
               }}
               placeholder="Write your message"
-              placeholderTextColor="#8294a8"
-              style={[styles.input, styles.multilineInput]}
+              style={[
+                styles.input,
+                styles.multilineInput,
+                isReceptionist && styles.receptionistInput,
+              ]}
               value={firstMessage}
             />
             {error ? <Text style={styles.error}>{error}</Text> : null}
@@ -287,15 +260,18 @@ export default function MessagesScreen() {
                 onPress={() => setIsComposing(false)}
                 style={styles.cancelButton}
               >
-                <Text style={styles.cancelText}>Cancel</Text>
+                <Text style={[styles.cancelText, isReceptionist && styles.receptionistCaption]}>Cancel</Text>
               </Pressable>
-              <Pressable
-                accessibilityRole="button"
+              <WorkspaceButton
+                label={isSending ? "Starting..." : "Start conversation"}
+                large={isReceptionist}
+                disabled={isSending}
                 onPress={startConversation}
-                style={styles.primaryButton}
-              >
-                <Text style={styles.primaryButtonText}>Start conversation</Text>
-              </Pressable>
+                style={[
+                  styles.primaryButton,
+                  isReceptionist && styles.receptionistButton,
+                ]}
+              />
             </View>
           </View>
         </View>
@@ -340,6 +316,9 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "800",
   },
+  receptionistLabel: { fontSize: ReceptionistFontSizes.section },
+  receptionistBody: { fontSize: ReceptionistFontSizes.body, lineHeight: 22 },
+  receptionistCaption: { fontSize: ReceptionistFontSizes.caption },
   conversationList: { gap: 12 },
   conversation: {
     minHeight: 62,
@@ -396,6 +375,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 13,
     borderRadius: 6,
     backgroundColor: "#0a55b2",
+  },
+  receptionistButton: { minHeight: 44 },
+  receptionistInput: {
+    minHeight: 44,
+    fontSize: ReceptionistFontSizes.body,
   },
   sendText: { color: "#ffffff", fontSize: 10, fontWeight: "700" },
   primaryButton: {

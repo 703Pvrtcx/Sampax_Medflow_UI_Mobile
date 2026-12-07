@@ -5,7 +5,6 @@ import {
     ScrollView,
     StyleSheet,
     Text,
-    TextInput,
     useWindowDimensions,
     View,
 } from "react-native";
@@ -13,82 +12,30 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { DashboardSidebar } from "@/components/dashboard-sidebar";
 import { DashboardTopBar } from "@/components/dashboard-topbar";
-import { FontSizes, MaxContentWidth } from "@/constants/theme";
+import { WorkspaceButton, WorkspaceInput } from "@/components/workspace-controls";
+import {
+  receptionistApi,
+  type ReceptionistTaskStatus,
+} from "@/data/receptionist-store";
+import { useMockUser } from "@/components/mock-user-context";
+import { useReceptionistData } from "@/hooks/use-receptionist-data";
+import { FontSizes, MaxContentWidth, ReceptionistFontSizes } from "@/constants/theme";
 
-type TaskStatus = "To do" | "In progress" | "Done";
-
-type Task = {
-  id: number;
-  title: string;
-  due: string;
-  assignee: string;
-  status: TaskStatus;
-};
-
-const statuses: TaskStatus[] = ["To do", "In progress", "Done"];
-
-const initialTasks: Task[] = [
-  {
-    id: 1,
-    title: "Verify medical aid",
-    due: "Today",
-    assignee: "you",
-    status: "To do",
-  },
-  {
-    id: 2,
-    title: "Review rejected claim",
-    due: "Today",
-    assignee: "you",
-    status: "To do",
-  },
-  {
-    id: 3,
-    title: "Call patient",
-    due: "Today",
-    assignee: "you",
-    status: "To do",
-  },
-  {
-    id: 4,
-    title: "Prepare bureau batch",
-    due: "Today",
-    assignee: "you",
-    status: "In progress",
-  },
-  {
-    id: 5,
-    title: "Review lab result",
-    due: "Today",
-    assignee: "you",
-    status: "In progress",
-  },
-  {
-    id: 6,
-    title: "Submit CLM-000250",
-    due: "Today",
-    assignee: "you",
-    status: "Done",
-  },
-  {
-    id: 7,
-    title: "Upload referral",
-    due: "Today",
-    assignee: "you",
-    status: "Done",
-  },
-];
+const statuses: ReceptionistTaskStatus[] = ["To do", "In progress", "Done"];
 
 export default function TasksScreen() {
+  const { role } = useMockUser();
+  const { tasks } = useReceptionistData();
+  const isReceptionist = role === "Receptionist";
   const { width } = useWindowDimensions();
   const isMobile = width < 760;
-  const [tasks, setTasks] = useState(initialTasks);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [assignee, setAssignee] = useState("you");
   const [due, setDue] = useState("Today");
-  const [status, setStatus] = useState<TaskStatus>("To do");
+  const [status, setStatus] = useState<ReceptionistTaskStatus>("To do");
   const [error, setError] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
 
   function closeCreateTask() {
     setIsCreateOpen(false);
@@ -99,24 +46,43 @@ export default function TasksScreen() {
     setError("");
   }
 
-  function createTask() {
+  async function createTask() {
     const taskTitle = title.trim();
     if (!taskTitle) {
       setError("Enter a task name.");
       return;
     }
 
-    setTasks((currentTasks) => [
-      {
-        id: Date.now(),
+    setIsSaving(true);
+    try {
+      await receptionistApi.createTask({
         title: taskTitle,
         due: due.trim() || "No due date",
         assignee: assignee.trim() || "Unassigned",
         status,
-      },
-      ...currentTasks,
-    ]);
-    closeCreateTask();
+      });
+      closeCreateTask();
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Unable to create task.",
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  async function changeTaskStatus(id: number, nextStatus: ReceptionistTaskStatus) {
+    try {
+      await receptionistApi.updateTask(id, nextStatus);
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Unable to update task.",
+      );
+    }
   }
 
   return (
@@ -135,18 +101,21 @@ export default function TasksScreen() {
             <View
               style={[styles.pageHeader, isMobile && styles.pageHeaderMobile]}
             >
-              <Text style={styles.title}>Tasks</Text>
-              <Pressable
-                accessibilityRole="button"
+              <Text style={[styles.title, isReceptionist && styles.receptionistTitle]}>Tasks</Text>
+              <WorkspaceButton
+                label="+ New task"
+                large={isReceptionist}
                 onPress={() => setIsCreateOpen(true)}
-                style={styles.primaryButton}
-              >
-                <Text style={styles.primaryButtonText}>+ New task</Text>
-              </Pressable>
+                style={[
+                  styles.primaryButton,
+                  isReceptionist && styles.receptionistButton,
+                ]}
+              />
             </View>
 
+            {error && !isCreateOpen ? <Text style={styles.errorText}>{error}</Text> : null}
             <View style={styles.board}>
-              <Text style={styles.boardTitle}>Task board</Text>
+              <Text style={[styles.boardTitle, isReceptionist && styles.receptionistLabel]}>Task board</Text>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={isMobile}
@@ -162,21 +131,40 @@ export default function TasksScreen() {
                   return (
                     <View key={taskStatus} style={styles.column}>
                       <View style={styles.columnHeader}>
-                        <Text style={styles.columnTitle}>{taskStatus}</Text>
-                        <Text style={styles.taskCount}>
+                        <Text style={[styles.columnTitle, isReceptionist && styles.receptionistLabel]}>{taskStatus}</Text>
+                        <Text style={[styles.taskCount, isReceptionist && styles.receptionistCaption]}>
                           {columnTasks.length}
                         </Text>
                       </View>
                       {columnTasks.map((task) => (
                         <View key={task.id} style={styles.taskCard}>
-                          <Text style={styles.taskTitle}>{task.title}</Text>
-                          <Text style={styles.taskMeta}>
+                          <Text style={[styles.taskTitle, isReceptionist && styles.receptionistBody]}>{task.title}</Text>
+                          <Text style={[styles.taskMeta, isReceptionist && styles.receptionistCaption]}>
                             {task.due} · Assigned to {task.assignee}
                           </Text>
+                          <Pressable
+                            accessibilityRole="button"
+                            accessibilityLabel={`Move ${task.title} to ${task.status === "To do" ? "In progress" : task.status === "In progress" ? "Done" : "To do"}`}
+                            onPress={() =>
+                              void changeTaskStatus(
+                                task.id,
+                                task.status === "To do"
+                                  ? "In progress"
+                                  : task.status === "In progress"
+                                    ? "Done"
+                                    : "To do",
+                              )
+                            }
+                            style={styles.taskStatusAction}
+                          >
+                            <Text style={[styles.taskStatusActionText, isReceptionist && styles.receptionistCaption]}>
+                              Move to {task.status === "To do" ? "In progress" : task.status === "In progress" ? "Done" : "To do"}
+                            </Text>
+                          </Pressable>
                         </View>
                       ))}
                       {columnTasks.length === 0 && (
-                        <Text style={styles.emptyColumn}>No tasks yet</Text>
+                        <Text style={[styles.emptyColumn, isReceptionist && styles.receptionistBody]}>No tasks yet</Text>
                       )}
                     </View>
                   );
@@ -196,7 +184,7 @@ export default function TasksScreen() {
         <View style={styles.modalBackdrop}>
           <View style={styles.modalPanel}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>New task</Text>
+              <Text style={[styles.modalTitle, isReceptionist && styles.receptionistLabel]}>New task</Text>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Close new task form"
@@ -208,9 +196,10 @@ export default function TasksScreen() {
             </View>
 
             <View style={styles.field}>
-              <Text style={styles.fieldLabel}>Task name</Text>
-              <TextInput
+              <Text style={[styles.fieldLabel, isReceptionist && styles.receptionistCaption]}>Task name</Text>
+              <WorkspaceInput
                 accessibilityLabel="Task name"
+                large={isReceptionist}
                 autoFocus
                 onChangeText={(value) => {
                   setTitle(value);
@@ -218,38 +207,37 @@ export default function TasksScreen() {
                 }}
                 onSubmitEditing={createTask}
                 placeholder="e.g. Follow up with patient"
-                placeholderTextColor="#8294a8"
                 returnKeyType="done"
-                style={styles.input}
+                style={[styles.input, isReceptionist && styles.receptionistInput]}
                 value={title}
               />
             </View>
             <View style={styles.formRow}>
               <View style={styles.field}>
-                <Text style={styles.fieldLabel}>Assigned to</Text>
-                <TextInput
+                <Text style={[styles.fieldLabel, isReceptionist && styles.receptionistCaption]}>Assigned to</Text>
+                <WorkspaceInput
                   accessibilityLabel="Assigned to"
+                  large={isReceptionist}
                   onChangeText={setAssignee}
                   placeholder="you"
-                  placeholderTextColor="#8294a8"
-                  style={styles.input}
+                  style={[styles.input, isReceptionist && styles.receptionistInput]}
                   value={assignee}
                 />
               </View>
               <View style={styles.field}>
-                <Text style={styles.fieldLabel}>Due</Text>
-                <TextInput
+                <Text style={[styles.fieldLabel, isReceptionist && styles.receptionistCaption]}>Due</Text>
+                <WorkspaceInput
                   accessibilityLabel="Due date"
+                  large={isReceptionist}
                   onChangeText={setDue}
                   placeholder="Today"
-                  placeholderTextColor="#8294a8"
-                  style={styles.input}
+                  style={[styles.input, isReceptionist && styles.receptionistInput]}
                   value={due}
                 />
               </View>
             </View>
             <View style={styles.field}>
-              <Text style={styles.fieldLabel}>Status</Text>
+              <Text style={[styles.fieldLabel, isReceptionist && styles.receptionistCaption]}>Status</Text>
               <View style={styles.statusOptions}>
                 {statuses.map((taskStatus) => (
                   <Pressable
@@ -265,6 +253,7 @@ export default function TasksScreen() {
                     <Text
                       style={[
                         styles.statusOptionText,
+                        isReceptionist && styles.receptionistCaption,
                         status === taskStatus &&
                           styles.statusOptionTextSelected,
                       ]}
@@ -278,19 +267,24 @@ export default function TasksScreen() {
             {error ? <Text style={styles.errorText}>{error}</Text> : null}
             <View style={styles.actions}>
               <Pressable
+                disabled={isSaving}
                 accessibilityRole="button"
                 onPress={closeCreateTask}
                 style={styles.secondaryButton}
               >
                 <Text style={styles.secondaryButtonText}>Cancel</Text>
               </Pressable>
-              <Pressable
+              <WorkspaceButton
+                label={isSaving ? "Creating..." : "Create task"}
+                large={isReceptionist}
+                disabled={isSaving}
                 accessibilityRole="button"
                 onPress={createTask}
-                style={styles.primaryButton}
-              >
-                <Text style={styles.primaryButtonText}>Create task</Text>
-              </Pressable>
+                style={[
+                  styles.primaryButton,
+                  isReceptionist && styles.receptionistButton,
+                ]}
+              />
             </View>
           </View>
         </View>
@@ -322,6 +316,7 @@ const styles = StyleSheet.create({
   },
   pageHeaderMobile: { alignItems: "flex-start" },
   title: { color: "#193553", fontSize: FontSizes.heading, fontWeight: "800" },
+  receptionistTitle: { fontSize: ReceptionistFontSizes.heading },
   primaryButton: {
     minHeight: 38,
     minWidth: 158,
@@ -331,6 +326,7 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     backgroundColor: "#0a55b2",
   },
+  receptionistButton: { minHeight: 44 },
   primaryButtonText: { color: "#ffffff", fontSize: 10, fontWeight: "700" },
   board: {
     minHeight: 526,
@@ -371,6 +367,13 @@ const styles = StyleSheet.create({
   },
   taskTitle: { color: "#29435f", fontSize: 10, fontWeight: "500" },
   taskMeta: { color: "#8294a8", fontSize: 9, marginTop: 7 },
+  taskStatusAction: {
+    alignSelf: "flex-start",
+    minHeight: 36,
+    justifyContent: "center",
+    marginTop: 6,
+  },
+  taskStatusActionText: { color: "#0a55b2", fontSize: 11, fontWeight: "700" },
   emptyColumn: {
     color: "#8294a8",
     fontSize: 10,
@@ -400,6 +403,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   modalTitle: { color: "#193553", fontSize: 18, fontWeight: "800" },
+  receptionistLabel: { fontSize: ReceptionistFontSizes.section },
   closeButton: {
     width: 32,
     height: 32,
@@ -424,6 +428,10 @@ const styles = StyleSheet.create({
     fontSize: 11,
     backgroundColor: "#ffffff",
   },
+  receptionistInput: {
+    minHeight: 44,
+    fontSize: ReceptionistFontSizes.body,
+  },
   formRow: { flexDirection: "row", gap: 12 },
   statusOptions: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   statusOption: {
@@ -440,6 +448,8 @@ const styles = StyleSheet.create({
   statusOptionText: { color: "#526a83", fontSize: 10 },
   statusOptionTextSelected: { color: "#0a55b2", fontWeight: "700" },
   errorText: { color: "#a43d35", fontSize: 10, marginTop: 2 },
+  receptionistBody: { fontSize: ReceptionistFontSizes.body },
+  receptionistCaption: { fontSize: ReceptionistFontSizes.caption },
   actions: {
     flexDirection: "row",
     justifyContent: "flex-end",

@@ -5,14 +5,16 @@ import {
     ScrollView,
     StyleSheet,
     Text,
-    TextInput,
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { DashboardSidebar } from "@/components/dashboard-sidebar";
 import { DashboardTopBar } from "@/components/dashboard-topbar";
-import { FontSizes, MaxContentWidth } from "@/constants/theme";
+import { useMockUser } from "@/components/mock-user-context";
+import { WorkspaceButton, WorkspaceInput } from "@/components/workspace-controls";
+import { receptionistApi } from "@/data/receptionist-store";
+import { FontSizes, MaxContentWidth, ReceptionistFontSizes } from "@/constants/theme";
 
 const fields = [
   ["First name *", "Thandiwe"],
@@ -34,8 +36,49 @@ const fieldRows = Array.from(
 );
 
 export default function RegisterPatientScreen() {
+  const { role } = useMockUser();
+  const isReceptionist = role === "Receptionist";
   const [patientConsent, setPatientConsent] = useState(false);
   const [claimConsent, setClaimConsent] = useState(false);
+  const [formData, setFormData] = useState<Record<string, string>>(() =>
+    Object.fromEntries(fields),
+  );
+  const [error, setError] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
+
+  async function savePatient() {
+    const firstName = formData["First name *"].trim();
+    const surname = formData["Surname *"].trim();
+    if (!firstName || !surname) {
+      setError("Enter the patient's first name and surname.");
+      return;
+    }
+
+    const [day, month, year] = formData["Date of birth *"].split("/");
+    if (!day || !month || !year || year.length !== 4) {
+      setError("Enter the date of birth as DD/MM/YYYY.");
+      return;
+    }
+
+    setIsSaving(true);
+    setError("");
+    try {
+      await receptionistApi.createPatient({
+        name: `${firstName} ${surname}`,
+        dateOfBirth: `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`,
+        medicalAid: formData["Medical aid"] || "Not provided",
+      });
+      router.replace("/patients");
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Unable to save patient.",
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  }
 
   return (
     <View style={styles.page}>
@@ -46,30 +89,42 @@ export default function RegisterPatientScreen() {
           <View style={styles.content}>
             <ScrollView contentContainerStyle={styles.body}>
               <View style={styles.pageHeader}>
-                <Text style={styles.title}>Register Patient</Text>
+                <Text style={[styles.title, isReceptionist && styles.receptionistTitle]}>Register Patient</Text>
                 <Pressable
                   accessibilityRole="button"
                   onPress={() => router.navigate("/patients")}
                   style={styles.backButton}
                 >
-                  <Text style={styles.backButtonText}>‹ Back to Patients</Text>
+                  <Text style={[styles.backButtonText, isReceptionist && styles.receptionistCaption]}>‹ Back to Patients</Text>
                 </Pressable>
               </View>
-              <Text style={styles.subtitle}>
+              <Text style={[styles.subtitle, isReceptionist && styles.receptionistBody]}>
                 Create a patient record. Required fields are marked *.
               </Text>
               <View style={styles.formCard}>
-                <Text style={styles.sectionTitle}>Patient information</Text>
+                <Text style={[styles.sectionTitle, isReceptionist && styles.receptionistSection]}>
+                  Patient information
+                </Text>
                 <View style={styles.fieldsGrid}>
                   {fieldRows.map((row, rowIndex) => (
                     <View key={rowIndex} style={styles.fieldsRow}>
-                      {row.map(([label, value]) => (
+                      {row.map(([label]) => (
                         <View key={label} style={styles.field}>
-                          <Text style={styles.label}>{label}</Text>
-                          <TextInput
-                            style={styles.input}
-                            defaultValue={value}
-                            placeholderTextColor="#8294a8"
+                          <Text style={[styles.label, isReceptionist && styles.receptionistCaption]}>{label}</Text>
+                          <WorkspaceInput
+                            large={isReceptionist}
+                            style={[
+                              styles.input,
+                              isReceptionist && styles.receptionistInput,
+                            ]}
+                            value={formData[label] ?? ""}
+                            onChangeText={(value) => {
+                              setFormData((current) => ({
+                                ...current,
+                                [label]: value,
+                              }));
+                              setError("");
+                            }}
                           />
                         </View>
                       ))}
@@ -77,7 +132,7 @@ export default function RegisterPatientScreen() {
                     </View>
                   ))}
                 </View>
-                <Text style={styles.consentTitle}>Consent</Text>
+                <Text style={[styles.consentTitle, isReceptionist && styles.receptionistSection]}>Consent</Text>
                 <Checkbox
                   checked={patientConsent}
                   onPress={() => setPatientConsent((value) => !value)}
@@ -88,12 +143,17 @@ export default function RegisterPatientScreen() {
                   onPress={() => setClaimConsent((value) => !value)}
                   label="Patient consent captured for claim submission"
                 />
-                <Pressable
-                  style={styles.saveButton}
-                  onPress={() => router.replace("/patients")}
-                >
-                  <Text style={styles.saveButtonText}>Save patient</Text>
-                </Pressable>
+                {error ? <Text style={styles.error}>{error}</Text> : null}
+                <WorkspaceButton
+                  label={isSaving ? "Saving..." : "Save patient"}
+                  large={isReceptionist}
+                  disabled={isSaving}
+                  style={[
+                    styles.saveButton,
+                    isReceptionist && styles.receptionistButton,
+                  ]}
+                  onPress={savePatient}
+                />
               </View>
             </ScrollView>
           </View>
@@ -215,6 +275,16 @@ const styles = StyleSheet.create({
     fontWeight: "800",
   },
   checkboxText: { color: "#29435f", fontSize: FontSizes.body },
+  receptionistTitle: { fontSize: ReceptionistFontSizes.heading },
+  receptionistBody: { fontSize: ReceptionistFontSizes.body, lineHeight: 22 },
+  receptionistSection: { fontSize: ReceptionistFontSizes.section },
+  receptionistCaption: { fontSize: ReceptionistFontSizes.caption },
+  receptionistInput: {
+    minHeight: 44,
+    fontSize: ReceptionistFontSizes.body,
+  },
+  receptionistButton: { minHeight: 44, paddingVertical: 8 },
+  error: { color: "#a43d35", fontSize: 14, marginTop: 12 },
   saveButton: {
     alignSelf: "flex-end",
     backgroundColor: "#0751aa",

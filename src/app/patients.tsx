@@ -1,10 +1,10 @@
 import { router } from "expo-router";
+import { useState } from "react";
 import {
     Pressable,
     ScrollView,
     StyleSheet,
     Text,
-    TextInput,
     useWindowDimensions,
     View,
 } from "react-native";
@@ -12,21 +12,10 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { DashboardSidebar } from "@/components/dashboard-sidebar";
 import { DashboardTopBar } from "@/components/dashboard-topbar";
-import { FontSizes, MaxContentWidth } from "@/constants/theme";
-
-const patients = [
-  [
-    "P-00012345",
-    "Thandiwe S. Mokoena",
-    "1986-05-14",
-    "Discovery Health",
-    "Active",
-  ],
-  ["P-00012344", "Lerato Dlamini", "1992-11-03", "Bonitas", "Active"],
-  ["P-00012343", "Patric Ndlovu", "1978-02-22", "GEMS", "Active"],
-  ["P-00012342", "Sipho Khumalo", "1969-08-18", "Momentum", "Inactive"],
-  ["P-00012341", "Nomsa Molefe", "2001-04-09", "Discovery Health", "Active"],
-];
+import { useMockUser } from "@/components/mock-user-context";
+import { WorkspaceButton, WorkspaceInput } from "@/components/workspace-controls";
+import { useReceptionistData } from "@/hooks/use-receptionist-data";
+import { FontSizes, MaxContentWidth, ReceptionistFontSizes } from "@/constants/theme";
 
 const columns = [
   "Patient ID",
@@ -38,8 +27,18 @@ const columns = [
 const columnWeights = [1.25, 1.7, 1.35, 1.6, 1];
 
 export default function PatientsScreen() {
+  const { role } = useMockUser();
+  const { patients } = useReceptionistData();
+  const isReceptionist = role === "Receptionist";
   const { width } = useWindowDimensions();
   const isMobile = width < 760;
+  const [query, setQuery] = useState("");
+  const filteredPatients = patients.filter((patient) =>
+    [patient.name, patient.id, patient.medicalAid]
+      .join(" ")
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
+  );
 
   return (
     <View style={styles.page}>
@@ -57,78 +56,90 @@ export default function PatientsScreen() {
               <View
                 style={[styles.headingRow, isMobile && styles.headingRowMobile]}
               >
-                <Text style={[styles.title, isMobile && styles.titleMobile]}>
+                <Text style={[
+                  styles.title,
+                  isMobile && styles.titleMobile,
+                  isReceptionist && styles.receptionistTitle,
+                ]}>
                   Patients
                 </Text>
-                <Pressable
+                <WorkspaceButton
+                  label="+ Register patient"
+                  onPress={() => router.navigate("/register-patient")}
+                  large={isReceptionist}
                   style={[
                     styles.registerButton,
                     isMobile && styles.registerButtonMobile,
                   ]}
-                  onPress={() => router.navigate("/register-patient")}
-                  accessibilityRole="button"
-                >
-                  <Text style={styles.registerButtonText}>
-                    + Register patient
-                  </Text>
-                </Pressable>
+                />
               </View>
-              <Text style={[styles.searchLabel, isMobile && styles.searchLabelMobile]}>
+              <Text style={[
+                styles.searchLabel,
+                isMobile && styles.searchLabelMobile,
+                isReceptionist && styles.receptionistSearchLabel,
+              ]}>
                 Search by name, ID or medical aid
               </Text>
-              <TextInput
+              <WorkspaceInput
                 accessibilityLabel="Search patients by name, ID or medical aid"
-                style={[styles.searchInput, isMobile && styles.searchInputMobile]}
+                large={isReceptionist}
+                value={query}
+                onChangeText={setQuery}
+                style={[
+                  styles.searchInput,
+                  isMobile && styles.searchInputMobile,
+                  isReceptionist && styles.receptionistSearchInput,
+                ]}
                 placeholder="Search patients..."
-                placeholderTextColor="#8294a8"
               />
               {isMobile ? (
                 <View style={styles.patientCardList}>
-                  {patients.map((patient) => (
+                  {filteredPatients.map((patient) => (
                     <Pressable
-                      key={patient[0]}
+                      key={patient.id}
                       style={({ pressed }) => [
                         styles.patientCard,
                         pressed && styles.patientCardPressed,
                       ]}
                       onPress={() => router.navigate("/patient-profile")}
                       accessibilityRole="button"
-                      accessibilityLabel={`Open ${patient[1]} profile`}
+                      accessibilityLabel={`Open ${patient.name} profile`}
                     >
                       <View style={styles.patientCardHeading}>
                         <View style={styles.patientCardIdentity}>
-                          <Text style={styles.patientCardName}>
-                            {patient[1]}
+                          <Text style={[styles.patientCardName, isReceptionist && styles.receptionistBody]}>
+                            {patient.name}
                           </Text>
-                          <Text style={styles.patientCardId}>{patient[0]}</Text>
+                          <Text style={[styles.patientCardId, isReceptionist && styles.receptionistCaption]}>{patient.id}</Text>
                         </View>
                         <Text
                           style={[
                             styles.patientStatus,
-                            patient[4] === "Inactive" &&
+                            isReceptionist && styles.receptionistCaption,
+                            patient.status === "Inactive" &&
                               styles.patientStatusInactive,
                           ]}
                         >
-                          {patient[4]}
+                          {patient.status}
                         </Text>
                       </View>
                       <View style={styles.patientCardDetails}>
                         <View style={styles.patientCardDetail}>
-                          <Text style={styles.patientCardLabel}>
+                          <Text style={[styles.patientCardLabel, isReceptionist && styles.receptionistCaption]}>
                             Date of birth
                           </Text>
-                          <Text style={styles.patientCardValue}>
-                            {patient[2]}
+                          <Text style={[styles.patientCardValue, isReceptionist && styles.receptionistCaption]}>
+                            {patient.dateOfBirth}
                           </Text>
                         </View>
                         <View style={styles.patientCardDetail}>
-                          <Text style={styles.patientCardLabel}>Medical aid</Text>
-                          <Text style={styles.patientCardValue}>
-                            {patient[3]}
+                          <Text style={[styles.patientCardLabel, isReceptionist && styles.receptionistCaption]}>Medical aid</Text>
+                          <Text style={[styles.patientCardValue, isReceptionist && styles.receptionistCaption]}>
+                            {patient.medicalAid}
                           </Text>
                         </View>
                       </View>
-                      <Text style={styles.patientCardAction}>View profile ›</Text>
+                      <Text style={[styles.patientCardAction, isReceptionist && styles.receptionistCaption]}>View profile ›</Text>
                     </Pressable>
                   ))}
                 </View>
@@ -139,25 +150,30 @@ export default function PatientsScreen() {
                       {columns.map((column, index) => (
                         <Text
                           key={column}
-                          style={[styles.headerCell, { flex: columnWeights[index] }]}
+                          style={[
+                            styles.headerCell,
+                            isReceptionist && styles.receptionistCaption,
+                            { flex: columnWeights[index] },
+                          ]}
                         >
                           {column}
                         </Text>
                       ))}
                     </View>
-                    {patients.map((patient) => (
+                    {filteredPatients.map((patient) => (
                       <Pressable
-                        key={patient[0]}
+                      key={patient.id}
                         style={styles.tableRow}
                         onPress={() => router.navigate("/patient-profile")}
                         accessibilityRole="button"
-                        accessibilityLabel={`Open ${patient[1]} profile`}
+                      accessibilityLabel={`Open ${patient.name} profile`}
                       >
-                        {patient.map((value, index) => (
+                      {[patient.id, patient.name, patient.dateOfBirth, patient.medicalAid, patient.status].map((value, index) => (
                           <Text
-                            key={`${patient[0]}-${index}`}
+                            key={`${patient.id}-${index}`}
                             style={[
                               styles.cell,
+                              isReceptionist && styles.receptionistCaption,
                               { flex: columnWeights[index] },
                               index === 4 &&
                                 value === "Inactive" &&
@@ -172,6 +188,11 @@ export default function PatientsScreen() {
                   </View>
                 </View>
               )}
+              {filteredPatients.length === 0 ? (
+                <Text style={[styles.emptyResults, isReceptionist && styles.receptionistBody]}>
+                  No patients match your search.
+                </Text>
+              ) : null}
             </ScrollView>
           </View>
         </View>
@@ -200,6 +221,7 @@ const styles = StyleSheet.create({
   headingRowMobile: { flexWrap: "wrap", rowGap: 12 },
   title: { color: "#193553", fontSize: FontSizes.heading, fontWeight: "800" },
   titleMobile: { width: "100%", fontSize: 22 },
+  receptionistTitle: { fontSize: ReceptionistFontSizes.heading },
   registerButton: {
     backgroundColor: "#0751aa",
     borderRadius: 6,
@@ -224,6 +246,7 @@ const styles = StyleSheet.create({
     marginBottom: 7,
   },
   searchLabelMobile: { fontSize: 12, marginTop: 20 },
+  receptionistSearchLabel: { fontSize: ReceptionistFontSizes.label },
   searchInput: {
     width: "100%",
     maxWidth: 324,
@@ -237,6 +260,10 @@ const styles = StyleSheet.create({
     fontSize: FontSizes.caption,
   },
   searchInputMobile: { maxWidth: "100%", minHeight: 44, fontSize: 14 },
+  receptionistSearchInput: { fontSize: ReceptionistFontSizes.body },
+  receptionistBody: { fontSize: ReceptionistFontSizes.body },
+  receptionistCaption: { fontSize: ReceptionistFontSizes.caption },
+  emptyResults: { color: "#8294a8", fontSize: FontSizes.body, marginTop: 20 },
   patientCardList: { gap: 12, marginTop: 18 },
   patientCard: {
     padding: 16,

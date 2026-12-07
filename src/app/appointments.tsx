@@ -5,7 +5,6 @@ import {
     ScrollView,
     StyleSheet,
     Text,
-    TextInput,
     useWindowDimensions,
     View,
 } from "react-native";
@@ -13,29 +12,30 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { DashboardSidebar } from "@/components/dashboard-sidebar";
 import { DashboardTopBar } from "@/components/dashboard-topbar";
+import { WorkspaceButton, WorkspaceInput } from "@/components/workspace-controls";
 import {
   useMockUser,
   type AppointmentRequest,
 } from "@/components/mock-user-context";
+import {
+  receptionistApi,
+  type ReceptionistAppointment,
+} from "@/data/receptionist-store";
+import { useReceptionistData } from "@/hooks/use-receptionist-data";
 import { PatientAppointments } from "@/components/patient-experience";
-import { MaxContentWidth } from "@/constants/theme";
+import { MaxContentWidth, ReceptionistFontSizes } from "@/constants/theme";
 
 const START_HOUR = 9;
 const END_HOUR = 16;
-const HOUR_HEIGHT = 52;
+const HOUR_HEIGHT = 64;
+const APPOINTMENT_EVENT_GAP = 4;
 const APPOINTMENT_TYPES = ["Consultation", "Follow-up", "Review", "Results"];
 const HOURS = Array.from(
   { length: END_HOUR - START_HOUR },
   (_, index) => START_HOUR + index,
 );
 
-type Appointment = {
-  id: number;
-  patient: string;
-  type: string;
-  date: string;
-  time: string;
-};
+type Appointment = ReceptionistAppointment;
 
 function startOfWeek(date: Date) {
   const monday = new Date(date);
@@ -64,26 +64,7 @@ function formatMonth(date: Date) {
 }
 
 function formatDay(date: Date) {
-  return date.toLocaleDateString("en", { weekday: "short", day: "numeric" });
-}
-
-function makeSampleAppointments(weekStart: Date): Appointment[] {
-  return [
-    {
-      id: 1,
-      patient: "Thandiwe Mokoena",
-      type: "Consultation",
-      date: dateKey(addDays(weekStart, 1)),
-      time: "09:00",
-    },
-    {
-      id: 2,
-      patient: "Lerato Dlamini",
-      type: "Follow-up",
-      date: dateKey(addDays(weekStart, 3)),
-      time: "11:00",
-    },
-  ];
+  return `${date.toLocaleDateString("en", { weekday: "short" })} ${date.getDate()}`;
 }
 
 export default function AppointmentsScreen() {
@@ -96,13 +77,13 @@ export default function AppointmentsScreen() {
 }
 
 function StaffAppointmentsScreen() {
+  const { role } = useMockUser();
+  const { appointments } = useReceptionistData();
   const { appointmentRequests, updateAppointmentRequest } = useMockUser();
+  const isReceptionist = role === "Receptionist";
   const { width } = useWindowDimensions();
   const isMobile = width < 760;
   const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
-  const [appointments, setAppointments] = useState(() =>
-    makeSampleAppointments(startOfWeek(new Date())),
-  );
   const [modalVisible, setModalVisible] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [patient, setPatient] = useState("");
@@ -110,6 +91,8 @@ function StaffAppointmentsScreen() {
   const [selectedDate, setSelectedDate] = useState(dateKey(new Date()));
   const [selectedTime, setSelectedTime] = useState("09:00");
   const [requestId, setRequestId] = useState<number | null>(null);
+  const [saveError, setSaveError] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
 
   const days = Array.from({ length: 7 }, (_, index) =>
     addDays(weekStart, index),
@@ -150,56 +133,66 @@ function StaffAppointmentsScreen() {
     setRequestId(null);
   }
 
-  function saveAppointment() {
+  async function saveAppointment() {
     const cleanPatient = patient.trim();
     if (!cleanPatient) return;
 
-    if (editingId === null) {
-      setAppointments((current) => [
-        ...current,
-        {
-          id: Date.now(),
+    setIsSaving(true);
+    setSaveError("");
+    try {
+      if (editingId === null) {
+        await receptionistApi.createAppointment({
           patient: cleanPatient,
           type,
           date: selectedDate,
           time: selectedTime,
-        },
-      ]);
-    } else {
-      setAppointments((current) =>
-        current.map((appointment) =>
-          appointment.id === editingId
-            ? {
-                ...appointment,
-                patient: cleanPatient,
-                type,
-                date: selectedDate,
-                time: selectedTime,
-              }
-            : appointment,
-        ),
+          status: "Upcoming",
+        });
+      } else {
+        await receptionistApi.updateAppointment(editingId, {
+          patient: cleanPatient,
+          type,
+          date: selectedDate,
+          time: selectedTime,
+        });
+      }
+      if (requestId !== null) {
+        updateAppointmentRequest(requestId, {
+          status: "Scheduled",
+          scheduledDate: dateFromKey(selectedDate).toLocaleDateString("en", {
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+          }),
+          scheduledTime: selectedTime,
+        });
+      }
+      closeModal();
+    } catch (error) {
+      setSaveError(
+        error instanceof Error ? error.message : "Unable to save appointment.",
       );
+    } finally {
+      setIsSaving(false);
     }
-    if (requestId !== null) {
-      updateAppointmentRequest(requestId, {
-        status: "Scheduled",
-        scheduledDate: dateFromKey(selectedDate).toLocaleDateString("en", {
-          weekday: "short",
-          day: "numeric",
-          month: "short",
-        }),
-        scheduledTime: selectedTime,
-      });
-    }
-    closeModal();
   }
 
-  function cancelAppointment() {
+  async function cancelAppointment() {
     if (editingId === null) return;
-    setAppointments((current) =>
-      current.filter((appointment) => appointment.id !== editingId),
-    );
-    closeModal();
+    setIsSaving(true);
+    setSaveError("");
+    try {
+      await receptionistApi.deleteAppointment(editingId);
+      closeModal();
+    } catch (error) {
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : "Unable to cancel appointment.",
+      );
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   return (
@@ -216,22 +209,26 @@ function StaffAppointmentsScreen() {
             ]}
           >
             <View style={styles.pageHeader}>
-              <Text style={styles.title}>Appointments</Text>
-              <Pressable
-                accessibilityRole="button"
+              <Text style={[styles.title, isReceptionist && styles.receptionistTitle]}>Appointments</Text>
+              <WorkspaceButton
+                label="+ New appointment"
+                large={isReceptionist}
                 onPress={() => openAppointment(defaultAppointmentDay, "09:00")}
-                style={({ pressed }) => [
+                style={[
                   styles.primaryButton,
-                  pressed && styles.pressed,
+                  isReceptionist && styles.receptionistButton,
                 ]}
-              >
-                <Text style={styles.primaryButtonText}>+ New appointment</Text>
-              </Pressable>
+              />
             </View>
 
-            <View style={styles.calendarPanel}>
+            <View
+              style={[
+                styles.calendarPanel,
+                isReceptionist && styles.receptionistCalendarPanel,
+              ]}
+            >
               <View style={styles.calendarToolbar}>
-                <Text style={styles.monthTitle}>{formatMonth(weekStart)}</Text>
+                <Text style={[styles.monthTitle, isReceptionist && styles.receptionistLabel]}>{formatMonth(weekStart)}</Text>
                 <View style={styles.weekControls}>
                   <Pressable
                     accessibilityLabel="Previous week"
@@ -240,14 +237,14 @@ function StaffAppointmentsScreen() {
                     }
                     hitSlop={8}
                   >
-                    <Text style={styles.controlText}>‹ Previous</Text>
+                    <Text style={[styles.controlText, isReceptionist && styles.receptionistCaption]}>‹ Previous</Text>
                   </Pressable>
                   <Pressable
                     accessibilityLabel="Go to this week"
                     onPress={() => setWeekStart(startOfWeek(new Date()))}
                     hitSlop={8}
                   >
-                    <Text style={styles.controlText}>Today</Text>
+                    <Text style={[styles.controlText, isReceptionist && styles.receptionistCaption]}>Today</Text>
                   </Pressable>
                   <Pressable
                     accessibilityLabel="Next week"
@@ -256,7 +253,7 @@ function StaffAppointmentsScreen() {
                     }
                     hitSlop={8}
                   >
-                    <Text style={styles.controlText}>Next ›</Text>
+                    <Text style={[styles.controlText, isReceptionist && styles.receptionistCaption]}>Next ›</Text>
                   </Pressable>
                 </View>
               </View>
@@ -274,7 +271,7 @@ function StaffAppointmentsScreen() {
                     <View style={styles.timeGutter} />
                     {days.map((day) => (
                       <View key={dateKey(day)} style={styles.dayHeading}>
-                        <Text style={styles.dayHeadingText}>
+                        <Text style={[styles.dayHeadingText, isReceptionist && styles.receptionistCaption]}>
                           {formatDay(day)}
                         </Text>
                       </View>
@@ -286,7 +283,7 @@ function StaffAppointmentsScreen() {
                       {HOURS.map((hour) => (
                         <View key={hour} style={styles.hourLabel}>
                           <Text
-                            style={styles.hourText}
+                            style={[styles.hourText, isReceptionist && styles.receptionistCaption]}
                           >{`${String(hour).padStart(2, "0")}:00`}</Text>
                         </View>
                       ))}
@@ -323,7 +320,7 @@ function StaffAppointmentsScreen() {
                               const top =
                                 (hour - START_HOUR + minute / 60) *
                                   HOUR_HEIGHT +
-                                15;
+                                APPOINTMENT_EVENT_GAP;
                               const eventStyle =
                                 appointment.type === "Follow-up"
                                   ? styles.followUpEvent
@@ -345,19 +342,21 @@ function StaffAppointmentsScreen() {
                                   style={({ pressed }) => [
                                     styles.appointmentEvent,
                                     eventStyle,
+                                    isReceptionist &&
+                                      styles.receptionistAppointmentEvent,
                                     { top },
                                     pressed && styles.pressed,
                                   ]}
                                 >
                                   <Text
-                                    numberOfLines={1}
-                                    style={styles.eventPatient}
+                                    numberOfLines={2}
+                                    style={[styles.eventPatient, isReceptionist && styles.receptionistCalendarText]}
                                   >
                                     {appointment.patient}
                                   </Text>
                                   <Text
                                     numberOfLines={1}
-                                    style={styles.eventType}
+                                    style={[styles.eventType, isReceptionist && styles.receptionistCalendarText]}
                                   >
                                     {appointment.type}
                                   </Text>
@@ -375,16 +374,16 @@ function StaffAppointmentsScreen() {
               (request) => request.status === "Pending",
             ) && (
               <View style={styles.requestsPanel}>
-                <Text style={styles.requestsTitle}>Patient requests</Text>
+                <Text style={[styles.requestsTitle, isReceptionist && styles.receptionistLabel]}>Patient requests</Text>
                 {appointmentRequests
                   .filter((request) => request.status === "Pending")
                   .map((request) => (
                     <View key={request.id} style={styles.requestCard}>
                       <View style={styles.requestDetails}>
-                        <Text style={styles.requestPatient}>
+                        <Text style={[styles.requestPatient, isReceptionist && styles.receptionistBody]}>
                           {request.patient}
                         </Text>
-                        <Text style={styles.requestMeta}>
+                        <Text style={[styles.requestMeta, isReceptionist && styles.receptionistCaption]}>
                           {request.type} ·{" "}
                           {dateFromKey(request.preferredDate).toLocaleDateString(
                             "en",
@@ -393,19 +392,15 @@ function StaffAppointmentsScreen() {
                           · {request.timePreference}
                         </Text>
                         {request.note ? (
-                          <Text style={styles.requestMeta}>{request.note}</Text>
+                          <Text style={[styles.requestMeta, isReceptionist && styles.receptionistCaption]}>{request.note}</Text>
                         ) : null}
                       </View>
                       <Pressable
                         accessibilityRole="button"
                         onPress={() => scheduleRequest(request)}
-                        style={({ pressed }) => [
-                          styles.primaryButton,
-                          isMobile && styles.primaryButtonMobile,
-                          pressed && styles.pressed,
-                        ]}
+                        style={[styles.primaryButton, isMobile && styles.primaryButtonMobile]}
                       >
-                        <Text style={styles.primaryButtonText}>Schedule</Text>
+                        <Text style={[styles.primaryButtonText, isReceptionist && styles.receptionistCaption]}>Schedule</Text>
                       </Pressable>
                     </View>
                   ))}
@@ -424,7 +419,12 @@ function StaffAppointmentsScreen() {
         <View style={styles.modalBackdrop}>
           <View style={styles.modal}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>
+              <Text
+                style={[
+                  styles.modalTitle,
+                  isReceptionist && styles.receptionistLabel,
+                ]}
+              >
                 {editingId === null ? "New appointment" : "Edit appointment"}
               </Text>
               <Pressable
@@ -436,18 +436,22 @@ function StaffAppointmentsScreen() {
               </Pressable>
             </View>
 
-            <Text style={styles.fieldLabel}>Patient</Text>
-            <TextInput
+            <Text style={[styles.fieldLabel, isReceptionist && styles.receptionistLabel]}>Patient</Text>
+            <WorkspaceInput
               accessibilityLabel="Patient name"
+              large={isReceptionist}
               autoFocus
               onChangeText={setPatient}
               placeholder="Enter patient name"
               placeholderTextColor="#8294a8"
-              style={styles.textInput}
+              style={[
+                styles.textInput,
+                isReceptionist && styles.receptionistInput,
+              ]}
               value={patient}
             />
 
-            <Text style={styles.fieldLabel}>Appointment type</Text>
+            <Text style={[styles.fieldLabel, isReceptionist && styles.receptionistLabel]}>Appointment type</Text>
             <View style={styles.optionRow}>
               {APPOINTMENT_TYPES.map((option) => (
                 <Pressable
@@ -457,12 +461,14 @@ function StaffAppointmentsScreen() {
                   onPress={() => setType(option)}
                   style={[
                     styles.typeOption,
+                    isReceptionist && styles.receptionistOption,
                     type === option && styles.typeOptionSelected,
                   ]}
                 >
                   <Text
                     style={[
                       styles.typeOptionText,
+                      isReceptionist && styles.receptionistCaption,
                       type === option && styles.typeOptionTextSelected,
                     ]}
                   >
@@ -472,7 +478,7 @@ function StaffAppointmentsScreen() {
               ))}
             </View>
 
-            <Text style={styles.fieldLabel}>Day</Text>
+            <Text style={[styles.fieldLabel, isReceptionist && styles.receptionistLabel]}>Day</Text>
             <View style={styles.optionRow}>
               {days.map((day) => {
                 const key = dateKey(day);
@@ -484,12 +490,14 @@ function StaffAppointmentsScreen() {
                     onPress={() => setSelectedDate(key)}
                     style={[
                       styles.dayOption,
+                      isReceptionist && styles.receptionistOption,
                       selectedDate === key && styles.typeOptionSelected,
                     ]}
                   >
                     <Text
                       style={[
                         styles.typeOptionText,
+                        isReceptionist && styles.receptionistCaption,
                         selectedDate === key && styles.typeOptionTextSelected,
                       ]}
                     >
@@ -500,7 +508,7 @@ function StaffAppointmentsScreen() {
               })}
             </View>
 
-            <Text style={styles.fieldLabel}>Time</Text>
+            <Text style={[styles.fieldLabel, isReceptionist && styles.receptionistLabel]}>Time</Text>
             <View style={styles.optionRow}>
               {HOURS.map((hour) => {
                 const time = `${String(hour).padStart(2, "0")}:00`;
@@ -512,12 +520,14 @@ function StaffAppointmentsScreen() {
                     onPress={() => setSelectedTime(time)}
                     style={[
                       styles.timeOption,
+                      isReceptionist && styles.receptionistOption,
                       selectedTime === time && styles.typeOptionSelected,
                     ]}
                   >
                     <Text
                       style={[
                         styles.typeOptionText,
+                        isReceptionist && styles.receptionistCaption,
                         selectedTime === time && styles.typeOptionTextSelected,
                       ]}
                     >
@@ -529,28 +539,29 @@ function StaffAppointmentsScreen() {
             </View>
 
             <View style={styles.modalActions}>
+              {saveError ? <Text style={styles.saveError}>{saveError}</Text> : null}
               {editingId !== null && (
                 <Pressable
+                  disabled={isSaving}
                   onPress={cancelAppointment}
                   style={styles.cancelButton}
                 >
-                  <Text style={styles.cancelButtonText}>
+                  <Text style={[styles.cancelButtonText, isReceptionist && styles.receptionistCaption]}>
                     Cancel appointment
                   </Text>
                 </Pressable>
               )}
-              <Pressable
-                disabled={!patient.trim()}
+              <WorkspaceButton
+                label={editingId === null ? "Create appointment" : "Save changes"}
+                large={isReceptionist}
+                disabled={!patient.trim() || isSaving}
                 onPress={saveAppointment}
                 style={[
                   styles.primaryButton,
-                  !patient.trim() && styles.disabledButton,
+                  isReceptionist && styles.receptionistButton,
+                  (!patient.trim() || isSaving) && styles.disabledButton,
                 ]}
-              >
-                <Text style={styles.primaryButtonText}>
-                  {editingId === null ? "Create appointment" : "Save changes"}
-                </Text>
-              </Pressable>
+              />
             </View>
           </View>
         </View>
@@ -579,6 +590,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   title: { color: "#193553", fontSize: 24, fontWeight: "800" },
+  receptionistTitle: { fontSize: ReceptionistFontSizes.heading },
   primaryButton: {
     minHeight: 40,
     paddingHorizontal: 18,
@@ -588,6 +600,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   primaryButtonMobile: { minHeight: 44, paddingHorizontal: 16 },
+  receptionistButton: { minHeight: 44 },
   primaryButtonText: { color: "#ffffff", fontSize: 12, fontWeight: "700" },
   pressed: { opacity: 0.78 },
   calendarPanel: {
@@ -600,6 +613,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginTop: 26,
   },
+  receptionistCalendarPanel: { minHeight: 580, padding: 18 },
   requestsPanel: {
     gap: 12,
     marginTop: 20,
@@ -635,25 +649,26 @@ const styles = StyleSheet.create({
   calendarScroll: { flex: 1 },
   calendarScrollContent: { flexGrow: 1 },
   calendar: { width: "100%", minWidth: 0, flexGrow: 1 },
-  calendarMobile: { width: 760, flexGrow: 0 },
+  calendarMobile: { width: 780, flexGrow: 0 },
   dayHeader: {
     height: 38,
     flexDirection: "row",
     borderBottomColor: "#dce5ee",
     borderBottomWidth: 1,
   },
-  timeGutter: { width: 38 },
+  timeGutter: { width: 56 },
   dayHeading: { flex: 1, paddingHorizontal: 7, justifyContent: "center" },
   dayHeadingText: { color: "#29435f", fontSize: 11, fontWeight: "800" },
   schedule: { flex: 1, flexDirection: "row" },
-  timeColumn: { width: 38 },
+  timeColumn: { width: 56 },
   hourLabel: {
     height: HOUR_HEIGHT,
-    paddingTop: 12,
+    justifyContent: "flex-start",
+    paddingTop: 8,
     borderTopColor: "#e1e9f0",
     borderTopWidth: 1,
   },
-  hourText: { color: "#8294a8", fontSize: 9 },
+  hourText: { color: "#8294a8", fontSize: 11 },
   dayColumn: { flex: 1, position: "relative" },
   hourSlot: {
     height: HOUR_HEIGHT,
@@ -666,7 +681,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     left: 5,
     right: 5,
-    height: 36,
+    height: HOUR_HEIGHT - APPOINTMENT_EVENT_GAP * 2,
     justifyContent: "center",
     paddingHorizontal: 8,
     borderRadius: 6,
@@ -675,8 +690,15 @@ const styles = StyleSheet.create({
   consultationEvent: { backgroundColor: "#e8f2fc" },
   followUpEvent: { backgroundColor: "#fffbe1" },
   reviewEvent: { backgroundColor: "#e9f6ef" },
-  eventPatient: { color: "#526b83", fontSize: 9, fontWeight: "600" },
-  eventType: { color: "#71869b", fontSize: 8, marginTop: 2 },
+  eventPatient: {
+    color: "#526b83",
+    fontSize: 11,
+    lineHeight: 14,
+    fontWeight: "600",
+  },
+  eventType: { color: "#71869b", fontSize: 10, lineHeight: 13, marginTop: 2 },
+  receptionistAppointmentEvent: { height: HOUR_HEIGHT - APPOINTMENT_EVENT_GAP * 2 },
+  receptionistCalendarText: { fontSize: 13, lineHeight: 16 },
   modalBackdrop: {
     flex: 1,
     padding: 16,
@@ -699,6 +721,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   modalTitle: { color: "#193553", fontSize: 18, fontWeight: "800" },
+  receptionistLabel: { fontSize: ReceptionistFontSizes.section },
   closeText: { color: "#8294a8", fontSize: 26, lineHeight: 28 },
   fieldLabel: {
     color: "#29435f",
@@ -715,6 +738,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     color: "#193553",
     fontSize: 12,
+  },
+  receptionistInput: {
+    minHeight: 44,
+    fontSize: ReceptionistFontSizes.body,
   },
   optionRow: { flexDirection: "row", flexWrap: "wrap", gap: 7 },
   typeOption: {
@@ -735,6 +762,7 @@ const styles = StyleSheet.create({
     borderColor: "#dce5ee",
     borderRadius: 5,
   },
+  receptionistOption: { minHeight: 44 },
   timeOption: {
     minHeight: 32,
     minWidth: 56,
@@ -762,5 +790,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   cancelButtonText: { color: "#b13b3b", fontSize: 11, fontWeight: "700" },
+  receptionistBody: { fontSize: ReceptionistFontSizes.body },
+  receptionistCaption: { fontSize: ReceptionistFontSizes.caption },
+  saveError: { flexBasis: "100%", color: "#a43d35", fontSize: 14 },
   disabledButton: { opacity: 0.45 },
 });
