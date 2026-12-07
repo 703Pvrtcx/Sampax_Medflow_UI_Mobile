@@ -61,6 +61,33 @@ export function AuthText({
   );
 }
 
+type AuthBrandProps = {
+  onPress?: PressableProps["onPress"];
+  inverted?: boolean;
+};
+
+export function AuthBrand({ onPress, inverted = false }: AuthBrandProps) {
+  return (
+    <Pressable
+      accessibilityLabel="MedFlow home"
+      accessibilityRole="button"
+      onPress={onPress}
+      style={styles.brand}
+    >
+      <View style={styles.brandMark}>
+        <View style={styles.brandMarkVertical} />
+        <View style={styles.brandMarkHorizontal} />
+      </View>
+      <AuthText
+        variant="brand"
+        color={inverted ? AuthColors.white : AuthColors.heading}
+      >
+        MedFlow
+      </AuthText>
+    </Pressable>
+  );
+}
+
 type AuthInputProps = TextInputProps & {
   label: string;
 };
@@ -169,6 +196,32 @@ const textVariants = StyleSheet.create({
 });
 
 const styles = StyleSheet.create({
+  brand: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+  },
+  brandMark: {
+    width: 54,
+    height: 54,
+    borderRadius: 27,
+    backgroundColor: "#ffd21f",
+    borderWidth: 1,
+    borderColor: AuthColors.white,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  brandMarkVertical: {
+    position: "absolute",
+    width: 5,
+    height: 26,
+    backgroundColor: "#0a4fa8",
+  },
+  brandMarkHorizontal: {
+    width: 26,
+    height: 5,
+    backgroundColor: "#0a4fa8",
+  },
   text: {
     fontFamily: Fonts.sans,
   },

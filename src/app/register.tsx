@@ -1,6 +1,5 @@
 import { router } from "expo-router";
 import {
-  Pressable,
   ScrollView,
   StyleSheet,
   useWindowDimensions,
@@ -9,6 +8,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
+  AuthBrand,
   AuthButton,
   AuthColors,
   AuthInput,
@@ -33,18 +33,7 @@ export default function RegisterScreen() {
             <View
               style={[styles.brandPanel, isMobile && styles.brandPanelMobile]}
             >
-              <Pressable
-                style={styles.brand}
-                onPress={() => router.replace("/")}
-              >
-                <View style={styles.logo}>
-                  <View style={styles.logoVertical} />
-                  <View style={styles.logoHorizontal} />
-                </View>
-                <AuthText variant="brand" color={AuthColors.white} style={styles.brandName}>
-                  MedFlow
-                </AuthText>
-              </Pressable>
+              <AuthBrand onPress={() => router.replace("/")} inverted />
               <View style={styles.brandMessage}>
                 <AuthText variant="hero" color={AuthColors.white} style={styles.brandHeadline}>
                   Better care.
@@ -165,25 +154,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   brandPanelMobile: { width: "100%", minHeight: 390, padding: 28 },
-  brand: { flexDirection: "row", alignItems: "center", gap: 14 },
-  logo: {
-    width: 54,
-    height: 54,
-    borderRadius: 27,
-    backgroundColor: "#ffd21f",
-    borderWidth: 1,
-    borderColor: "#ffffff",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  logoVertical: {
-    position: "absolute",
-    width: 5,
-    height: 26,
-    backgroundColor: "#0a4fa8",
-  },
-  logoHorizontal: { width: 26, height: 5, backgroundColor: "#0a4fa8" },
-  brandName: {},
   brandMessage: { marginTop: 32 },
   brandHeadline: {},
   brandAccent: {},

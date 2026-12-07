@@ -1,65 +1,142 @@
 import { router } from "expo-router";
+import { useState } from "react";
 import {
-    Alert,
-    Platform,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  Alert,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import {
+  AuthBrand,
+  AuthButton,
+  AuthColors,
+  AuthInput,
+  AuthText,
+} from "@/components/auth-ui";
+import { MaxContentWidth } from "@/constants/theme";
+
 export default function MfaScreen() {
+  const { width } = useWindowDimensions();
+  const isMobile = width < 760;
+  const [verificationCode, setVerificationCode] = useState("");
+
+  function updateVerificationCode(value: string) {
+    setVerificationCode(value.replace(/\D/g, "").slice(0, 6));
+  }
+
   return (
     <View style={styles.page}>
       <SafeAreaView style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.scrollContent}>
-          <View style={styles.card}>
-            <Pressable style={styles.brand} onPress={() => router.replace("/")}>
-              <View style={styles.logo}>
-                <View style={styles.logoVertical} />
-                <View style={styles.logoHorizontal} />
+          <View style={[styles.authShell, isMobile && styles.authShellMobile]}>
+            <View
+              style={[styles.brandPanel, isMobile && styles.brandPanelMobile]}
+            >
+              <AuthBrand onPress={() => router.replace("/")} inverted />
+              <View style={styles.brandMessage}>
+                <AuthText variant="hero" color={AuthColors.white}>
+                  Better care.
+                </AuthText>
+                <AuthText variant="hero" color="#ffd21f">
+                  Smarter workflows.
+                </AuthText>
+                <AuthText
+                  variant="small"
+                  color={AuthColors.white}
+                  style={styles.brandDescription}
+                >
+                  Complete this security check to continue to your MedFlow
+                  workspace.
+                </AuthText>
               </View>
-              <Text style={styles.brandName}>MedFlow</Text>
-            </Pressable>
-
-            <Text style={styles.title}>Verify your identity</Text>
-            <Text style={styles.subtitle}>
-              Enter the 6-digit code sent to your registered device.
-            </Text>
-
-            <View style={styles.form}>
-              <Text style={styles.label}>Verification code</Text>
-              <TextInput
-                style={styles.input}
-                placeholder="------"
-                placeholderTextColor="#8294a8"
-                keyboardType="number-pad"
-                maxLength={6}
-                textAlign="left"
-              />
-              <Pressable style={styles.verifyButton} onPress={showVerifyAlert}>
-                <Text style={styles.verifyButtonText}>Verify</Text>
-              </Pressable>
-              <View style={styles.resendRow}>
-                <Text style={styles.mutedText}>Didn't receive a code?</Text>
-                <Pressable onPress={showResendAlert}>
-                  <Text style={styles.linkText}>Resend code</Text>
-                </Pressable>
-              </View>
-              <Pressable onPress={showAlternateAlert}>
-                <Text style={styles.alternateText}>
-                  Use another verification method
-                </Text>
-              </Pressable>
+              <AuthText
+                variant="caption"
+                color="#d7e8ff"
+                style={styles.copyright}
+              >
+                Copyright 2026 MedFlow - Secure healthcare platform
+              </AuthText>
             </View>
 
-            <View style={styles.divider} />
-            <Text style={styles.securityNote}>
-              Security tip: MedFlow will never ask for your password by email.
-            </Text>
+            <View style={styles.formPanel}>
+              <View style={styles.formContent}>
+                <AuthText variant="heading">Verify your identity</AuthText>
+                <AuthText
+                  variant="body"
+                  color={AuthColors.body}
+                  style={styles.subtitle}
+                >
+                  Enter the 6-digit code sent to your registered device.
+                </AuthText>
+
+                <View style={styles.fields}>
+                  <AuthInput
+                    label="Verification code"
+                    placeholder="000000"
+                    value={verificationCode}
+                    onChangeText={updateVerificationCode}
+                    keyboardType="number-pad"
+                    autoComplete="one-time-code"
+                    textContentType="oneTimeCode"
+                    maxLength={6}
+                    style={styles.codeInput}
+                  />
+                </View>
+
+                <AuthButton
+                  label="Verify"
+                  onPress={showVerifyAlert}
+                  style={styles.verifyButton}
+                />
+
+                <View style={styles.resendRow}>
+                  <AuthText variant="small" color={AuthColors.muted}>
+                    Didn&apos;t receive a code?
+                  </AuthText>
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={showResendAlert}
+                  >
+                    <AuthText
+                      variant="link"
+                      color={AuthColors.primaryText}
+                      style={styles.linkText}
+                    >
+                      Resend code
+                    </AuthText>
+                  </Pressable>
+                </View>
+
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={showAlternateAlert}
+                  style={styles.alternateAction}
+                >
+                  <AuthText
+                    variant="small"
+                    color={AuthColors.primaryText}
+                    style={styles.linkText}
+                  >
+                    Use another verification method
+                  </AuthText>
+                </Pressable>
+
+                <View style={styles.divider} />
+                <AuthText
+                  variant="caption"
+                  color={AuthColors.muted}
+                  style={styles.securityNote}
+                >
+                  Security tip: MedFlow will never ask for your password by
+                  email.
+                </AuthText>
+              </View>
+            </View>
           </View>
         </ScrollView>
       </SafeAreaView>
@@ -93,92 +170,66 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1 },
   scrollContent: {
     flexGrow: 1,
+    minHeight: "100%",
     justifyContent: "center",
-    alignItems: "center",
     padding: 24,
   },
-  card: {
+  authShell: {
     width: "100%",
-    maxWidth: 436,
-    minHeight: 524,
-    padding: 30,
-    backgroundColor: "#ffffff",
-    borderColor: "#dce5ee",
-    borderWidth: 1,
-    borderRadius: 15,
-    alignItems: "center",
-  },
-  brand: { flexDirection: "row", alignItems: "center", gap: 4 },
-  logo: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: "#ffd21f",
-    borderColor: "#0a4fa8",
-    borderWidth: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  logoVertical: {
-    position: "absolute",
-    width: 4,
-    height: 19,
-    backgroundColor: "#0a4fa8",
-  },
-  logoHorizontal: { width: 19, height: 4, backgroundColor: "#0a4fa8" },
-  brandName: { color: "#193553", fontSize: 15, fontWeight: "800" },
-  title: { color: "#193553", fontSize: 22, fontWeight: "800", marginTop: 6 },
-  subtitle: {
-    color: "#29435f",
-    fontSize: 9,
-    marginTop: 9,
-    textAlign: "center",
-  },
-  form: { width: "100%", marginTop: 32 },
-  label: { color: "#8294a8", fontSize: 8, marginBottom: 7 },
-  input: {
-    width: "100%",
-    height: 32,
-    borderColor: "#dce5ee",
-    borderWidth: 1,
-    borderRadius: 6,
-    paddingHorizontal: 12,
-    color: "#29435f",
-    fontSize: 11,
-    letterSpacing: 3,
-  },
-  verifyButton: {
-    backgroundColor: "#0751aa",
-    borderRadius: 6,
-    alignItems: "center",
-    paddingVertical: 9,
-    marginTop: 30,
-  },
-  verifyButtonText: { color: "#ffffff", fontSize: 10, fontWeight: "700" },
-  resendRow: {
+    maxWidth: MaxContentWidth,
+    minHeight: 592,
+    alignSelf: "center",
     flexDirection: "row",
-    justifyContent: "center",
-    gap: 18,
-    marginTop: 18,
+    backgroundColor: AuthColors.white,
+    borderColor: AuthColors.border,
+    borderWidth: 1,
+    borderRadius: 16,
+    overflow: "hidden",
   },
-  mutedText: { color: "#8294a8", fontSize: 8 },
-  linkText: { color: "#0a55b2", fontSize: 8, fontWeight: "700" },
-  alternateText: {
-    color: "#8294a8",
-    fontSize: 8,
+  authShellMobile: { flexDirection: "column", marginVertical: 12 },
+  brandPanel: {
+    width: "43%",
+    minHeight: 592,
+    padding: 40,
+    backgroundColor: AuthColors.primary,
+    justifyContent: "space-between",
+  },
+  brandPanelMobile: { width: "100%", minHeight: 320, padding: 28 },
+  brandMessage: { marginTop: 32 },
+  brandDescription: { marginTop: 24 },
+  copyright: { marginTop: 28 },
+  formPanel: { flex: 1, justifyContent: "center", padding: 40 },
+  formContent: { width: "100%", maxWidth: 400, alignSelf: "center" },
+  subtitle: { marginTop: 8 },
+  fields: { gap: 18, marginTop: 32 },
+  codeInput: {
     textAlign: "center",
-    marginTop: 22,
+    letterSpacing: 8,
+  },
+  verifyButton: { marginTop: 24 },
+  resendRow: {
+    minHeight: 44,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    marginTop: 14,
+  },
+  linkText: { textDecorationLine: "underline" },
+  alternateAction: {
+    minHeight: 44,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 4,
   },
   divider: {
-    width: "100%",
     height: 1,
     backgroundColor: "#e5ebf2",
-    marginTop: 23,
+    marginTop: 18,
   },
   securityNote: {
-    color: "#8294a8",
-    fontSize: 8,
     textAlign: "center",
-    marginTop: 22,
+    marginTop: 18,
   },
 });
