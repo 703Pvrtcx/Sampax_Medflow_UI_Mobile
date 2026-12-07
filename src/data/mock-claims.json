@@ -1,0 +1,59 @@
+[
+  {
+    "number": "CLM-000251",
+    "patient": "T. Mokoena",
+    "date": "07/09/2026",
+    "amount": "R 620.00",
+    "status": "Submitted",
+    "patientName": "Thandiwe S. Mokoena",
+    "patientId": "P-00012345",
+    "medicalAid": "Discovery Health",
+    "memberNumber": "1234567890",
+    "serviceCode": "0190",
+    "serviceDescription": "Consultation",
+    "diagnosisCode": "I10",
+    "diagnosis": "Essential hypertension",
+    "submissionReference": "BHF-2026-09-000251",
+    "submittedAt": "07 Sep 10:15"
+  },
+  {
+    "number": "CLM-000250",
+    "patient": "L. Dlamini",
+    "date": "06/09/2026",
+    "amount": "R 860.00",
+    "status": "Submitted",
+    "patientName": "Thandiwe S. Mokoena",
+    "patientId": "P-00012345",
+    "medicalAid": "Discovery Health",
+    "memberNumber": "1234567890",
+    "serviceCode": "0190",
+    "serviceDescription": "Consultation",
+    "diagnosisCode": "I10",
+    "diagnosis": "Essential hypertension",
+    "submissionReference": "BHF-2026-09-000251",
+    "submittedAt": "07 Sep 10:15"
+  },
+  {
+    "number": "CLM-000249",
+    "patient": "P. Ndlovu",
+    "date": "05/09/2026",
+    "amount": "R 2,340.00",
+    "status": "Rejected",
+    "rejectionReason": "Invalid diagnosis / service combination.",
+    "bureauFeedback": "Please verify ICD-10 code and resubmit with corrected service details."
+  },
+  {
+    "number": "CLM-000248",
+    "patient": "S. Khumalo",
+    "date": "04/09/2026",
+    "amount": "R 980.00",
+    "status": "Ready"
+  },
+  {
+    "number": "CLM-000247",
+    "patient": "N. Molefe",
+    "date": "03/09/2026",
+    "amount": "R 1,560.00",
+    "status": "Draft"
+  }
+]
