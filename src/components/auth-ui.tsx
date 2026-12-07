@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Pressable,
   StyleSheet,
@@ -91,6 +91,71 @@ export function AuthBrand({ onPress, inverted = false }: AuthBrandProps) {
 type AuthInputProps = TextInputProps & {
   label: string;
 };
+
+type AuthCodeInputProps = {
+  label: string;
+  value: string;
+  onChangeText: (value: string) => void;
+  length?: number;
+};
+
+export function AuthCodeInput({
+  label,
+  value,
+  onChangeText,
+  length = 6,
+}: AuthCodeInputProps) {
+  const [isFocused, setIsFocused] = useState(false);
+
+  return (
+    <View style={styles.field}>
+      <AuthText variant="label" color={AuthColors.body}>
+        {label}
+      </AuthText>
+      <View style={styles.codeInputContainer}>
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          pointerEvents="none"
+          style={styles.codeSlots}
+        >
+          {Array.from({ length }, (_, index) => {
+            const isActive = isFocused && index === Math.min(value.length, length - 1);
+            return (
+              <View
+                key={index}
+                style={[
+                  styles.codeSlot,
+                  isActive && styles.codeSlotActive,
+                ]}
+              >
+                <Text style={styles.codeDigit}>{value[index] ?? ""}</Text>
+              </View>
+            );
+          })}
+        </View>
+        <TextInput
+          accessibilityLabel={label}
+          accessibilityHint={`${length}-digit verification code`}
+          autoComplete="one-time-code"
+          caretHidden
+          keyboardType="number-pad"
+          maxLength={length}
+          onBlur={() => setIsFocused(false)}
+          onChangeText={(text) =>
+            onChangeText(text.replace(/\D/g, "").slice(0, length))
+          }
+          onFocus={() => setIsFocused(true)}
+          selectionColor="transparent"
+          style={styles.codeInputOverlay}
+          textContentType="oneTimeCode"
+          underlineColorAndroid="transparent"
+          value={value}
+        />
+      </View>
+    </View>
+  );
+}
 
 export function AuthInput({
   label,
@@ -227,6 +292,41 @@ const styles = StyleSheet.create({
   },
   field: {
     gap: 7,
+  },
+  codeInputContainer: {
+    position: "relative",
+    minHeight: 52,
+  },
+  codeSlots: {
+    ...StyleSheet.absoluteFillObject,
+    flexDirection: "row",
+    gap: 10,
+  },
+  codeSlot: {
+    flex: 1,
+    minWidth: 0,
+    borderWidth: 1,
+    borderColor: AuthColors.border,
+    borderRadius: 8,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: AuthColors.white,
+  },
+  codeSlotActive: {
+    borderColor: AuthColors.primary,
+    borderWidth: 2,
+  },
+  codeDigit: {
+    color: AuthColors.heading,
+    fontFamily: Fonts.sans,
+    fontSize: 20,
+    fontWeight: "600",
+  },
+  codeInputOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    opacity: 0,
+    zIndex: 1,
+    color: "transparent",
   },
   input: {
     minHeight: 48,

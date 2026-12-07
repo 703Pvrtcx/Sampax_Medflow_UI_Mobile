@@ -14,8 +14,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import {
   AuthBrand,
   AuthButton,
+  AuthCodeInput,
   AuthColors,
-  AuthInput,
   AuthText,
 } from "@/components/auth-ui";
 import { MaxContentWidth } from "@/constants/theme";
@@ -75,16 +75,10 @@ export default function MfaScreen() {
                 </AuthText>
 
                 <View style={styles.fields}>
-                  <AuthInput
+                  <AuthCodeInput
                     label="Verification code"
-                    placeholder="000000"
                     value={verificationCode}
                     onChangeText={updateVerificationCode}
-                    keyboardType="number-pad"
-                    autoComplete="one-time-code"
-                    textContentType="oneTimeCode"
-                    maxLength={6}
-                    style={styles.codeInput}
                   />
                 </View>
 
@@ -202,10 +196,6 @@ const styles = StyleSheet.create({
   formContent: { width: "100%", maxWidth: 400, alignSelf: "center" },
   subtitle: { marginTop: 8 },
   fields: { gap: 18, marginTop: 32 },
-  codeInput: {
-    textAlign: "center",
-    letterSpacing: 8,
-  },
   verifyButton: { marginTop: 24 },
   resendRow: {
     minHeight: 44,
