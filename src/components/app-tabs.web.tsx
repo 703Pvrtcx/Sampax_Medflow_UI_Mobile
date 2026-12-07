@@ -36,6 +36,12 @@ export default function AppTabs() {
           <TabTrigger name="mfa" href="/mfa" asChild>
             <View style={styles.hiddenRouteTrigger} />
           </TabTrigger>
+          <TabTrigger name="forgot-password" href="/forgot-password" asChild>
+            <View style={styles.hiddenRouteTrigger} />
+          </TabTrigger>
+          <TabTrigger name="reset-password" href="/reset-password" asChild>
+            <View style={styles.hiddenRouteTrigger} />
+          </TabTrigger>
           <TabTrigger name="dashboard" href="/dashboard" asChild>
             <View style={styles.hiddenRouteTrigger} />
           </TabTrigger>

@@ -111,7 +111,10 @@ export default function LoginScreen() {
                     checked={rememberMe}
                     onChange={setRememberMe}
                   />
-                  <Pressable accessibilityRole="button">
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => router.navigate("/forgot-password")}
+                  >
                     <AuthText
                       variant="small"
                       color={AuthColors.muted}

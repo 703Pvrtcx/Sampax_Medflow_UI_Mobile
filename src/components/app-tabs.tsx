@@ -30,6 +30,8 @@ export default function AppTabs() {
           renderingMode="template"
         />
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="forgot-password" hidden />
+      <NativeTabs.Trigger name="reset-password" hidden />
       <NativeTabs.Trigger name="appointment-details" hidden />
       <NativeTabs.Trigger name="claims">
         <NativeTabs.Trigger.Label>Claims</NativeTabs.Trigger.Label>

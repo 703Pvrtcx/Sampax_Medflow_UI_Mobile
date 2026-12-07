@@ -1,0 +1,200 @@
+import { router } from "expo-router";
+import { useState } from "react";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import {
+  AuthBrand,
+  AuthButton,
+  AuthColors,
+  AuthInput,
+  AuthText,
+} from "@/components/auth-ui";
+
+const MaxContentWidth = 1180;
+
+export default function ForgotPasswordScreen() {
+  const { width } = useWindowDimensions();
+  const isMobile = width < 760;
+  const [email, setEmail] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const [error, setError] = useState("");
+
+  function requestPasswordReset() {
+    const normalizedEmail = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      setError("Enter a valid email address.");
+      setFeedback("");
+      return;
+    }
+
+    setError("");
+    setFeedback("");
+    router.navigate("/reset-password");
+  }
+
+  return (
+    <View style={styles.page}>
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView contentContainerStyle={styles.scrollContent}>
+          <View style={[styles.authShell, isMobile && styles.authShellMobile]}>
+            <View
+              style={[styles.brandPanel, isMobile && styles.brandPanelMobile]}
+            >
+              <AuthBrand onPress={() => router.replace("/")} inverted />
+              <View style={styles.brandMessage}>
+                <AuthText variant="hero" color={AuthColors.white}>
+                  Better care.
+                </AuthText>
+                <AuthText variant="hero" color="#ffd21f">
+                  Smarter workflows.
+                </AuthText>
+                <AuthText
+                  variant="small"
+                  color={AuthColors.white}
+                  style={styles.brandDescription}
+                >
+                  One secure platform for patients, practitioners, medical
+                  claims and bureaus.
+                </AuthText>
+              </View>
+              <AuthText
+                variant="caption"
+                color="#d7e8ff"
+                style={styles.copyright}
+              >
+                Copyright 2026 MedFlow - Secure healthcare platform
+              </AuthText>
+            </View>
+
+            <View style={styles.formPanel}>
+              <View style={styles.formContent}>
+                <AuthText variant="heading">Forgot your password?</AuthText>
+                <AuthText
+                  variant="body"
+                  color={AuthColors.body}
+                  style={styles.subtitle}
+                >
+                  Enter your email address to continue to password reset.
+                </AuthText>
+
+                <View style={styles.fields}>
+                  <AuthInput
+                    label="Email address"
+                    placeholder="name@practice.co.za"
+                    value={email}
+                    onChangeText={(value) => {
+                      setEmail(value);
+                      setError("");
+                      setFeedback("");
+                    }}
+                    keyboardType="email-address"
+                    autoComplete="email"
+                    textContentType="emailAddress"
+                    returnKeyType="done"
+                    onSubmitEditing={requestPasswordReset}
+                  />
+                </View>
+
+                {error ? (
+                  <AuthText
+                    accessibilityRole="alert"
+                    variant="small"
+                    color="#b42318"
+                    style={styles.feedback}
+                  >
+                    {error}
+                  </AuthText>
+                ) : null}
+                {feedback ? (
+                  <AuthText
+                    accessibilityRole="alert"
+                    variant="small"
+                    color={AuthColors.body}
+                    style={styles.feedback}
+                  >
+                    {feedback}
+                  </AuthText>
+                ) : null}
+
+                <AuthButton
+                  label="Continue"
+                  onPress={requestPasswordReset}
+                  style={styles.submitButton}
+                />
+
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => router.navigate("/login")}
+                  style={styles.backAction}
+                >
+                  <AuthText
+                    variant="link"
+                    color={AuthColors.primaryText}
+                    style={styles.backLink}
+                  >
+                    Back to sign in
+                  </AuthText>
+                </Pressable>
+              </View>
+            </View>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { flex: 1, backgroundColor: "#f7faff" },
+  safeArea: { flex: 1 },
+  scrollContent: {
+    flexGrow: 1,
+    minHeight: "100%",
+    justifyContent: "center",
+    padding: 24,
+  },
+  authShell: {
+    width: "100%",
+    maxWidth: MaxContentWidth,
+    minHeight: 592,
+    alignSelf: "center",
+    flexDirection: "row",
+    backgroundColor: AuthColors.white,
+    borderColor: AuthColors.border,
+    borderWidth: 1,
+    borderRadius: 16,
+    overflow: "hidden",
+  },
+  authShellMobile: { flexDirection: "column", marginVertical: 12 },
+  brandPanel: {
+    width: "43%",
+    minHeight: 592,
+    padding: 40,
+    backgroundColor: AuthColors.primary,
+    justifyContent: "space-between",
+  },
+  brandPanelMobile: { width: "100%", minHeight: 320, padding: 28 },
+  brandMessage: { marginTop: 32 },
+  brandDescription: { marginTop: 24 },
+  copyright: { marginTop: 28 },
+  formPanel: { flex: 1, justifyContent: "center", padding: 40 },
+  formContent: { width: "100%", maxWidth: 400, alignSelf: "center" },
+  subtitle: { marginTop: 8 },
+  fields: { gap: 18, marginTop: 32 },
+  feedback: { marginTop: 14 },
+  submitButton: { marginTop: 24 },
+  backAction: {
+    minHeight: 44,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 12,
+  },
+  backLink: { textDecorationLine: "underline" },
+});

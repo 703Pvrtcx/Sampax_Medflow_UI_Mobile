@@ -27698,3 +27698,18 @@
 {"_e":"metro:config","_t":1796645794327,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":true,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
 {"_e":"metro:server_log","_t":1796645795060,"level":"warn","data":["Failed to download the latest version of React Native DevTools. Using a fallback version instead. Connect to the internet or check your network settings."]}
 {"_e":"expo:dev-tools-plugin:load","_t":1796645795501,"plugins":[]}
+{"_e":"root:init","_t":1796661745183,"format":"v0-jsonl","version":"57.0.27"}
+{"_e":"env:mode","_t":1796661745186,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1796661745202,"mode":"development","files":[],"env":{}}
+{"_e":"devserver:start","_t":1796661746915,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../..\\..\\src\\app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1796661749851,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1796661750768,"level":"warn","data":["Failed to download the latest version of React Native DevTools. Using a fallback version instead. Connect to the internet or check your network settings."]}
+{"_e":"expo:dev-tools-plugin:load","_t":1796661751637,"plugins":[]}
+{"_e":"metro:instantiate","_t":1796661776919,"atlas":false,"workers":3,"host":"::","port":8083}
+{"_e":"metro:bundling:started","_t":1796661912687,"id":"2","platform":"web","environment":null,"entry":"node_modules\\expo-router\\entry.js"}
+{"_e":"metro:bundling:done","_t":1796661975565,"id":"2","total":1347,"ms":62877.3209}
+{"_e":"metro:client_log","_t":1796661977168,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796661977170,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796661977437,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796661977664,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796661977696,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
