@@ -1,4 +1,4 @@
-import { router } from "expo-router";
+import { router, type Href } from "expo-router";
 import {
   Pressable,
   ScrollView,
@@ -13,10 +13,20 @@ import { DashboardSidebar } from "@/components/dashboard-sidebar";
 import { DashboardTopBar } from "@/components/dashboard-topbar";
 import { useMockUser } from "@/components/mock-user-context";
 import { PatientHome } from "@/components/patient-experience";
-import { FontSizes, MaxContentWidth } from "@/constants/theme";
+import { FontSizes, Fonts, MaxContentWidth } from "@/constants/theme";
+
+const DashboardTextSizes = {
+  heading: FontSizes.heading,
+  section: FontSizes.section,
+  body: 16,
+  label: 14,
+  secondary: 13,
+  caption: 12,
+  metric: 28,
+} as const;
 
 const metrics = [
-  ["Today's appointments", "8", "View schedule"],
+  ["Today’s appointments", "8", "View schedule"],
   ["Active patients", "248", "View patients"],
   ["Pending claims", "17", "Review claims"],
   ["Outstanding tasks", "6", "View tasks"],
@@ -29,12 +39,12 @@ const appointments = [
   ["16:00", "Nomsa Molefe", "Results", "Upcoming"],
 ];
 const actions = [
-  ["Register patient", "Create a new record", "/register-patient"],
-  ["Create claim", "Start a medical claim", "/claims"],
-  ["Add appointment", "Schedule a visit", "/appointments"],
-  ["Clinical note", "Record consultation", "/consultations"],
-  ["Upload document", "Add patient file", "/documents"],
-  ["View reports", "Open analytics", "/reports"],
+  ["Register patient", "Add a patient record", "/register-patient"],
+  ["Create claim", "Start a new claim", "/claims"],
+  ["Schedule appointment", "Book a patient visit", "/appointments"],
+  ["Add clinical note", "Record a consultation", "/consultations"],
+  ["Upload document", "Add a patient document", "/documents"],
+  ["View reports", "Review practice reports", "/reports"],
 ] as const;
 
 const roleMetrics = {
@@ -42,18 +52,18 @@ const roleMetrics = {
   "Practice Admin": [
     ["Team members", "18", "Manage users"],
     ["Active patients", "248", "View patients"],
-    ["Open claims", "17", "Review claims"],
+    ["Pending claims", "17", "Review claims"],
     ["Audit events", "42", "View audit logs"],
   ],
   "Claims Officer": [
-    ["Claims to review", "17", "Review claims"],
-    ["Submitted today", "8", "View submissions"],
+    ["Claims awaiting review", "17", "Review claims"],
+    ["Claims submitted today", "8", "View submissions"],
     ["Rejected claims", "3", "Review claims"],
     ["Outstanding tasks", "6", "View tasks"],
   ],
   Receptionist: [
-    ["Today's appointments", "8", "View schedule"],
-    ["Patients to check in", "3", "View patients"],
+    ["Today’s appointments", "8", "View schedule"],
+    ["Patients awaiting check-in", "3", "View patients"],
     ["New messages", "4", "View messages"],
     ["Outstanding tasks", "6", "View tasks"],
   ],
@@ -63,21 +73,21 @@ const roleActions = {
   Practitioner: actions,
   "Practice Admin": [
     ["Manage users", "Review team access", "/users-roles"],
-    ["View reports", "Open practice analytics", "/reports"],
+    ["View reports", "Review practice reports", "/reports"],
     ["Review audit logs", "See recent activity", "/audit-logs"],
-    ["Practice settings", "Manage preferences", "/settings"],
+    ["Update practice settings", "Manage preferences", "/settings"],
   ],
   "Claims Officer": [
     ["Review claims", "Process pending claims", "/claims"],
     ["Create claim", "Start a medical claim", "/claims"],
-    ["Check medical aids", "Review payer details", "/medical-aids"],
-    ["View reports", "Open claims analytics", "/reports"],
+    ["View medical aids", "Review payer details", "/medical-aids"],
+    ["View reports", "Review claims reports", "/reports"],
   ],
   Receptionist: [
-    ["Add appointment", "Schedule a patient visit", "/appointments"],
-    ["Register patient", "Create a new record", "/register-patient"],
-    ["View messages", "Open patient messages", "/messages"],
-    ["View tasks", "Check assigned tasks", "/tasks"],
+    ["Schedule appointment", "Book a patient visit", "/appointments"],
+    ["Register patient", "Add a patient record", "/register-patient"],
+    ["View messages", "Read patient messages", "/messages"],
+    ["View tasks", "Review assigned tasks", "/tasks"],
   ],
 } as const;
 
@@ -110,7 +120,7 @@ function StaffDashboardHome() {
               {role === "Practice Admin" ? "Practice overview" : "Dashboard"}
             </Text>
             <Text style={styles.subtitle}>
-              Good morning, {name}. Here&apos;s what needs your attention.
+              Welcome back, {name}. Here’s what needs your attention today.
             </Text>
             <View
               style={[styles.metricGrid, isMobile && styles.metricGridMobile]}
@@ -131,7 +141,7 @@ function StaffDashboardHome() {
             </View>
             <View style={[styles.mainGrid, isMobile && styles.mainGridMobile]}>
               <View style={[styles.panel, isMobile && styles.panelMobile]}>
-                <Text style={styles.panelTitle}>Today&apos;s appointments</Text>
+                <Text style={styles.panelTitle}>Today’s appointments</Text>
                 {appointments.map(([time, name, type, status]) => (
                   <View key={time} style={styles.appointmentRow}>
                     <Text style={styles.time}>{time}</Text>
@@ -158,24 +168,16 @@ function StaffDashboardHome() {
                         styles.actionCard,
                         isMobile && styles.actionCardMobile,
                       ]}
-                      onPress={() => router.navigate(route)}
+                      onPress={() => router.navigate(route as Href)}
                     >
                       <View style={styles.actionIcon} />
                       <View style={styles.actionCopy}>
                         <Text
-                          style={[
-                            styles.actionTitle,
-                            isMobile && styles.actionTitleMobile,
-                          ]}
+                          style={styles.actionTitle}
                         >
                           {title}
                         </Text>
-                        <Text
-                          style={[
-                            styles.actionDetail,
-                            isMobile && styles.actionDetailMobile,
-                          ]}
-                        >
+                        <Text style={styles.actionDetail}>
                           {detail}
                         </Text>
                       </View>
@@ -203,10 +205,17 @@ const styles = StyleSheet.create({
     padding: 18,
   },
   containerMobile: { padding: 16 },
-  title: { color: "#193553", fontSize: 24, fontWeight: "800" },
+  title: {
+    color: "#193553",
+    fontFamily: Fonts.sans,
+    fontSize: DashboardTextSizes.heading,
+    fontWeight: "700",
+  },
   subtitle: {
     color: "#29435f",
-    fontSize: FontSizes.body,
+    fontFamily: Fonts.sans,
+    fontSize: DashboardTextSizes.body,
+    lineHeight: 24,
     marginTop: 8,
     marginBottom: 24,
   },
@@ -220,22 +229,34 @@ const styles = StyleSheet.create({
   metricGridMobile: { rowGap: 10 },
   metricCard: {
     width: "23%",
-    minHeight: 100,
+    minHeight: 128,
     backgroundColor: "#ffffff",
     borderColor: "#dce5ee",
     borderWidth: 1,
     borderRadius: 9,
-    padding: 16,
+    padding: 14,
   },
   metricCardMobile: { width: "48%" },
-  metricLabel: { color: "#8294a8", fontSize: 9 },
+  metricLabel: {
+    color: "#8294a8",
+    fontFamily: Fonts.sans,
+    fontSize: DashboardTextSizes.label,
+    lineHeight: 19,
+  },
   metricValue: {
     color: "#0a55b2",
-    fontSize: 26,
-    fontWeight: "800",
-    marginTop: 12,
+    fontFamily: Fonts.sans,
+    fontSize: DashboardTextSizes.metric,
+    fontWeight: "700",
+    marginTop: 8,
   },
-  metricLink: { color: "#8294a8", fontSize: 8, marginTop: 8 },
+  metricLink: {
+    color: "#0a55b2",
+    fontFamily: Fonts.sans,
+    fontSize: DashboardTextSizes.caption,
+    lineHeight: 18,
+    marginTop: 8,
+  },
   mainGrid: { flexDirection: "row", gap: 18, marginTop: 18 },
   mainGridMobile: { flexDirection: "column", gap: 14 },
   panel: {
@@ -254,27 +275,47 @@ const styles = StyleSheet.create({
   },
   panelTitle: {
     color: "#29435f",
-    fontSize: FontSizes.section,
-    fontWeight: "800",
+    fontFamily: Fonts.sans,
+    fontSize: DashboardTextSizes.section,
+    fontWeight: "700",
     marginBottom: 8,
   },
   appointmentRow: {
-    minHeight: 58,
+    minHeight: 64,
     flexDirection: "row",
     alignItems: "center",
-    gap: 16,
+    gap: 10,
   },
-  time: { width: 40, color: "#193553", fontSize: 10, fontWeight: "800" },
+  time: {
+    width: 48,
+    color: "#193553",
+    fontFamily: Fonts.sans,
+    fontSize: DashboardTextSizes.secondary,
+    fontWeight: "700",
+  },
   appointmentInfo: { flex: 1 },
-  patientName: { color: "#29435f", fontSize: 10 },
-  appointmentType: { color: "#8294a8", fontSize: 8, marginTop: 4 },
+  patientName: {
+    color: "#29435f",
+    fontFamily: Fonts.sans,
+    fontSize: DashboardTextSizes.secondary,
+    lineHeight: 19,
+  },
+  appointmentType: {
+    color: "#8294a8",
+    fontFamily: Fonts.sans,
+    fontSize: DashboardTextSizes.caption,
+    lineHeight: 18,
+    marginTop: 2,
+  },
   status: {
     color: "#8294a8",
     backgroundColor: "#e8f5f1",
     borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-    fontSize: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    fontFamily: Fonts.sans,
+    fontSize: DashboardTextSizes.caption,
+    lineHeight: 16,
   },
   actionGrid: {
     width: "100%",
@@ -309,8 +350,18 @@ const styles = StyleSheet.create({
     backgroundColor: "#ffe01b",
   },
   actionCopy: { flex: 1 },
-  actionTitle: { color: "#29435f", fontSize: 10, fontWeight: "800" },
-  actionDetail: { color: "#8294a8", fontSize: 8, marginTop: 4 },
-  actionTitleMobile: { fontSize: 14 },
-  actionDetailMobile: { fontSize: 12 },
+  actionTitle: {
+    color: "#29435f",
+    fontFamily: Fonts.sans,
+    fontSize: DashboardTextSizes.label,
+    lineHeight: 19,
+    fontWeight: "700",
+  },
+  actionDetail: {
+    color: "#8294a8",
+    fontFamily: Fonts.sans,
+    fontSize: DashboardTextSizes.caption,
+    lineHeight: 18,
+    marginTop: 4,
+  },
 });
