@@ -27766,3 +27766,262 @@
 {"_e":"metro:client_log","_t":1796666673530,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
 {"_e":"metro:client_log","_t":1796666673901,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
 {"_e":"metro:client_log","_t":1796666673901,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"root:init","_t":1796733228607,"format":"v0-jsonl","version":"57.0.27"}
+{"_e":"env:mode","_t":1796733228609,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1796733228618,"mode":"development","files":[],"env":{}}
+{"_e":"devserver:start","_t":1796733237469,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../..\\..\\src\\app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1796733240243,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1796733240980,"level":"warn","data":["Failed to download the latest version of React Native DevTools. Using a fallback version instead. Connect to the internet or check your network settings."]}
+{"_e":"expo:dev-tools-plugin:load","_t":1796733241503,"plugins":[]}
+{"_e":"metro:instantiate","_t":1796733273581,"atlas":false,"workers":3,"host":"::","port":8082}
+{"_e":"metro:bundling:started","_t":1796733374006,"id":"1","platform":"web","environment":null,"entry":"node_modules\\expo-router\\entry.js"}
+{"_e":"metro:bundling:progress","_t":1796733374009,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796733374105,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796733374213,"id":"1","progress":0.09,"total":6,"current":3}
+{"_e":"metro:bundling:progress","_t":1796733374321,"id":"1","progress":0.28994082840236685,"total":26,"current":14}
+{"_e":"metro:bundling:progress","_t":1796733374423,"id":"1","progress":0.28994082840236685,"total":51,"current":18}
+{"_e":"metro:bundling:progress","_t":1796733374571,"id":"1","progress":0.28994082840236685,"total":52,"current":18}
+{"_e":"metro:bundling:progress","_t":1796733374675,"id":"1","progress":0.28994082840236685,"total":153,"current":27}
+{"_e":"metro:bundling:progress","_t":1796733374778,"id":"1","progress":0.28994082840236685,"total":190,"current":39}
+{"_e":"metro:bundling:progress","_t":1796733374879,"id":"1","progress":0.28994082840236685,"total":245,"current":62}
+{"_e":"metro:bundling:progress","_t":1796733374979,"id":"1","progress":0.28994082840236685,"total":254,"current":72}
+{"_e":"metro:bundling:progress","_t":1796733375080,"id":"1","progress":0.28994082840236685,"total":279,"current":92}
+{"_e":"metro:bundling:progress","_t":1796733375181,"id":"1","progress":0.28994082840236685,"total":299,"current":116}
+{"_e":"metro:bundling:progress","_t":1796733375284,"id":"1","progress":0.28994082840236685,"total":327,"current":157}
+{"_e":"metro:bundling:progress","_t":1796733375393,"id":"1","progress":0.28994082840236685,"total":353,"current":190}
+{"_e":"metro:bundling:progress","_t":1796733375494,"id":"1","progress":0.29498318309507127,"total":429,"current":233}
+{"_e":"metro:bundling:progress","_t":1796733375594,"id":"1","progress":0.3548015122873346,"total":460,"current":274}
+{"_e":"metro:bundling:progress","_t":1796733375695,"id":"1","progress":0.37345679012345684,"total":486,"current":297}
+{"_e":"metro:bundling:progress","_t":1796733375811,"id":"1","progress":0.37345679012345684,"total":499,"current":303}
+{"_e":"metro:bundling:progress","_t":1796733375911,"id":"1","progress":0.37588577097505677,"total":504,"current":309}
+{"_e":"metro:bundling:progress","_t":1796733376012,"id":"1","progress":0.4312764535531299,"total":536,"current":352}
+{"_e":"metro:bundling:progress","_t":1796733376121,"id":"1","progress":0.4661593341260405,"total":580,"current":396}
+{"_e":"metro:bundling:progress","_t":1796733376222,"id":"1","progress":0.5001318400000001,"total":625,"current":442}
+{"_e":"metro:bundling:progress","_t":1796733376322,"id":"1","progress":0.5484485939636327,"total":663,"current":491}
+{"_e":"metro:bundling:progress","_t":1796733376425,"id":"1","progress":0.5484485939636327,"total":723,"current":521}
+{"_e":"metro:bundling:progress","_t":1796733376525,"id":"1","progress":0.6763909511747751,"total":749,"current":616}
+{"_e":"metro:bundling:progress","_t":1796733376653,"id":"1","progress":0.6897073323191526,"total":761,"current":632}
+{"_e":"metro:bundling:progress","_t":1796733376759,"id":"1","progress":0.7184787224101213,"total":781,"current":662}
+{"_e":"metro:bundling:progress","_t":1796733376860,"id":"1","progress":0.7184787224101213,"total":799,"current":671}
+{"_e":"metro:bundling:progress","_t":1796733376960,"id":"1","progress":0.7184787224101213,"total":856,"current":707}
+{"_e":"metro:bundling:progress","_t":1796733377060,"id":"1","progress":0.7202148142934706,"total":892,"current":757}
+{"_e":"metro:bundling:progress","_t":1796733377162,"id":"1","progress":0.7466302196248468,"total":927,"current":801}
+{"_e":"metro:bundling:progress","_t":1796733377263,"id":"1","progress":0.7466302196248468,"total":983,"current":843}
+{"_e":"metro:bundling:progress","_t":1796733377364,"id":"1","progress":0.7466302196248468,"total":1044,"current":900}
+{"_e":"metro:bundling:progress","_t":1796733377464,"id":"1","progress":0.7476879786916969,"total":1079,"current":933}
+{"_e":"metro:bundling:progress","_t":1796733377570,"id":"1","progress":0.7785467128027681,"total":1105,"current":975}
+{"_e":"metro:bundling:progress","_t":1796733377671,"id":"1","progress":0.8391868622448979,"total":1120,"current":1026}
+{"_e":"metro:bundling:progress","_t":1796733377771,"id":"1","progress":0.8734232829174748,"total":1131,"current":1057}
+{"_e":"metro:bundling:progress","_t":1796733377872,"id":"1","progress":0.87890625,"total":1136,"current":1065}
+{"_e":"metro:bundling:progress","_t":1796733377972,"id":"1","progress":0.87890625,"total":1186,"current":1095}
+{"_e":"metro:bundling:progress","_t":1796733378072,"id":"1","progress":0.9053905605942655,"total":1217,"current":1158}
+{"_e":"metro:bundling:progress","_t":1796733378173,"id":"1","progress":0.9297374387386544,"total":1258,"current":1213}
+{"_e":"metro:bundling:progress","_t":1796733378273,"id":"1","progress":0.9304694304325737,"total":1328,"current":1281}
+{"_e":"metro:bundling:progress","_t":1796733378374,"id":"1","progress":0.999,"total":1350,"current":1350}
+{"_e":"metro:bundling:done","_t":1796733378522,"id":"1","total":1350,"ms":4513.5625}
+{"_e":"metro:client_log","_t":1796733379309,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796733379312,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796733379448,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796733379559,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796733379578,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796733587295,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796733587308,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796733587462,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796733587464,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:bundling:started","_t":1796743217001,"id":"6","platform":"web","environment":null,"entry":"node_modules\\expo-router\\entry.js"}
+{"_e":"metro:bundling:progress","_t":1796743217026,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743217393,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743217784,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743221262,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743221567,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743221667,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743221770,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743222053,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743222189,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743222289,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743222676,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743222975,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743223074,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743223280,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743223379,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743223479,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743223579,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743223679,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743223880,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743223893,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743223993,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743224093,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743224193,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743224293,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743224393,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743224640,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796743225170,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796743225402,"id":"6","total":1,"ms":8376.8451}
+{"_e":"metro:client_log","_t":1796743238706,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796743238706,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796743238707,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796743239011,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743239011,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743245798,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743245798,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743245798,"level":"warn","data":["props.pointerEvents is deprecated. Use style.pointerEvents"]}
+{"_e":"metro:client_log","_t":1796743245798,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743245798,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743247187,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743247187,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743247187,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743247187,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743249618,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743249619,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743249619,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743249619,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743250671,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743250671,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743250672,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743250672,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743251621,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743251621,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743251621,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743251621,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743254044,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743254044,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743254044,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743254044,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743263866,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743263867,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743266444,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743266444,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743268511,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743268512,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743270737,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743270738,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743273003,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743273003,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743277695,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743277695,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743281200,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743281200,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743285134,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743285134,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743285135,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743285135,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743285798,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743285798,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743285798,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743285799,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743286322,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743286322,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743286322,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743286322,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743287654,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743287654,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743287654,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743287654,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743290471,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743290471,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743290471,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743290472,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743291679,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743291679,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743291679,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743291680,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743293043,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743293043,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743293043,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743293044,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:bundling:started","_t":1796743302160,"id":"m","platform":"web","environment":null,"entry":"node_modules\\expo-router\\entry.js"}
+{"_e":"metro:bundling:progress","_t":1796743302161,"id":"m","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796743302592,"id":"m","total":1,"ms":431.0027}
+{"_e":"metro:client_log","_t":1796743322054,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796743322054,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796743322054,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796743322054,"level":"warn","data":["Tab trigger 'explore' has the href '/explore' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796743322055,"level":"warn","data":["Tab trigger 'settings' has the href '/settings' which points to a +not-found route."]}
+{"_e":"metro:bundling:started","_t":1796744291695,"id":"p","platform":"web","environment":null,"entry":"node_modules\\expo-router\\entry.js"}
+{"_e":"metro:bundling:progress","_t":1796744291696,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744293780,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744294983,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744295982,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:client_log","_t":1796744296015,"level":"warn","data":["[Layout children]: No route named \"(tabs)\" exists in nested children:","[\"add-medical-aid\", \"appointment-details\", \"appointments\", \"audit-logs\", \"claim-detail\", \"claims\", \"clinical-notes\", \"consent-management\", \"consultations\", \"dashboard\", \"diagnoses\", \"documents\", \"forgot-password\", \"index\", \"login\", \"medical-aid-detail\", \"medical-aids\", \"medications\", \"membership-details\", \"messages\", \"mfa\", \"notifications\", \"patient-documents\", \"patient-profile\", \"patients\", \"profile\", \"register-patient\", \"register-practice\", \"register\", \"reports\", \"reset-password\", \"tasks\", \"users-roles\", \"(auth)\"]"]}
+{"_e":"metro:bundling:progress","_t":1796744296015,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744296378,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744302132,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744302931,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744304528,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744305380,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744307811,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744308496,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744310946,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744312113,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744314973,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744315695,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744317744,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744317863,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744318412,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:started","_t":1796744320346,"id":"r","platform":"web","environment":null,"entry":"node_modules\\expo-router\\entry.js"}
+{"_e":"metro:bundling:progress","_t":1796744320378,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744320378,"id":"r","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744320411,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744320411,"id":"r","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744321348,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744321348,"id":"r","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744323996,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744323997,"id":"r","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744324596,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744324596,"id":"r","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744327055,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744327055,"id":"r","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744328350,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744328350,"id":"r","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744331267,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744331280,"id":"r","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744331957,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744331957,"id":"r","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744333548,"id":"p","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796744333548,"id":"r","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796744334196,"id":"p","total":1,"ms":42500.0724}
+{"_e":"metro:bundling:progress","_t":1796744334196,"id":"r","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796744334543,"id":"r","total":1,"ms":14165.0328}
+{"_e":"metro:client_log","_t":1796744501392,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796744501392,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796744501393,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796744502329,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796744502329,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796744502329,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:bundling:started","_t":1796745572541,"id":"u","platform":"web","environment":null,"entry":"node_modules\\expo-router\\entry.js"}
+{"_e":"metro:bundling:progress","_t":1796745572541,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745572546,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745573025,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745574092,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745574546,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745576109,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745577556,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745579825,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745580309,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745580930,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745581612,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745582107,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745582613,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745583224,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745583729,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745584177,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745584581,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745586112,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745587399,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745588731,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745589369,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745589824,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745590495,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745590921,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745591469,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745591881,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745592438,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745592902,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745593445,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745593803,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745594209,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796745594561,"id":"u","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796745594924,"id":"u","total":1,"ms":22382.831}
+{"_e":"metro:client_log","_t":1796745623309,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796745623310,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796745623310,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}

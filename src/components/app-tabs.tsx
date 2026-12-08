@@ -30,21 +30,35 @@ export default function AppTabs() {
           renderingMode="template"
         />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="forgot-password" hidden />
-      <NativeTabs.Trigger name="reset-password" hidden />
+      <NativeTabs.Trigger name="add-medical-aid" hidden />
       <NativeTabs.Trigger name="appointment-details" hidden />
+      <NativeTabs.Trigger name="audit-logs" hidden />
+      <NativeTabs.Trigger name="claim-detail" hidden />
+      <NativeTabs.Trigger name="clinical-notes" hidden />
+      <NativeTabs.Trigger name="consent-management" hidden />
+      <NativeTabs.Trigger name="consultations" hidden />
+      <NativeTabs.Trigger name="diagnoses" hidden />
+      <NativeTabs.Trigger name="documents" hidden />
+      <NativeTabs.Trigger name="medical-aid-detail" hidden />
+      <NativeTabs.Trigger name="medical-aids" hidden />
+      <NativeTabs.Trigger name="medications" hidden />
+      <NativeTabs.Trigger name="membership-details" hidden />
+      <NativeTabs.Trigger name="messages" hidden />
+      <NativeTabs.Trigger name="notifications" hidden />
+      <NativeTabs.Trigger name="patient-documents" hidden />
+      <NativeTabs.Trigger name="patient-profile" hidden />
+      <NativeTabs.Trigger name="patients" hidden />
+      <NativeTabs.Trigger name="register-patient" hidden />
+      <NativeTabs.Trigger name="register-practice" hidden />
+      <NativeTabs.Trigger name="reports" hidden />
+      <NativeTabs.Trigger name="tasks" hidden />
+      <NativeTabs.Trigger name="users-roles" hidden />
       <NativeTabs.Trigger name="claims">
         <NativeTabs.Trigger.Label>Claims</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
-      {role === 'Patient' ? (
-        <NativeTabs.Trigger name="profile">
-          <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
-        </NativeTabs.Trigger>
-      ) : (
-        <NativeTabs.Trigger name="settings">
-          <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
-        </NativeTabs.Trigger>
-      )}
+      <NativeTabs.Trigger name="profile">
+        <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
     </NativeTabs>
   );
 }

@@ -21,29 +21,11 @@ export default function AppTabs() {
       <TabSlot style={{ height: "100%" }} />
       <TabList asChild>
         <CustomTabList>
-          <TabTrigger name="home" href="/" asChild>
-            <TabButton>Home</TabButton>
-          </TabTrigger>
-          <TabTrigger name="explore" href="/explore" asChild>
-            <TabButton>Explore</TabButton>
-          </TabTrigger>
-          <TabTrigger name="login" href="/login" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="register" href="/register" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="mfa" href="/mfa" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="forgot-password" href="/forgot-password" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="reset-password" href="/reset-password" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
           <TabTrigger name="dashboard" href="/dashboard" asChild>
-            <View style={styles.hiddenRouteTrigger} />
+            <TabButton>Dashboard</TabButton>
+          </TabTrigger>
+          <TabTrigger name="appointments" href="/appointments" asChild>
+            <TabButton>Appointments</TabButton>
           </TabTrigger>
           <TabTrigger name="profile" href="/profile" asChild>
             <View style={styles.hiddenRouteTrigger} />
@@ -85,9 +67,6 @@ export default function AppTabs() {
             <View style={styles.hiddenRouteTrigger} />
           </TabTrigger>
           <TabTrigger name="medications" href="/medications" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="appointments" href="/appointments" asChild>
             <View style={styles.hiddenRouteTrigger} />
           </TabTrigger>
           <TabTrigger
@@ -145,9 +124,6 @@ export default function AppTabs() {
             <View style={styles.hiddenRouteTrigger} />
           </TabTrigger>
           <TabTrigger name="users-roles" href="/users-roles" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="settings" href="/settings" asChild>
             <View style={styles.hiddenRouteTrigger} />
           </TabTrigger>
         </CustomTabList>
