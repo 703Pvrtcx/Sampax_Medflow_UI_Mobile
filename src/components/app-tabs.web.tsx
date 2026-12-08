@@ -30,100 +30,10 @@ export default function AppTabs() {
           <TabTrigger name="profile" href="/profile" asChild>
             <View style={styles.hiddenRouteTrigger} />
           </TabTrigger>
-          <TabTrigger
-            name="register-practice"
-            href="/register-practice"
-            asChild
-          >
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
           <TabTrigger name="patients" href="/patients" asChild>
             <View style={styles.hiddenRouteTrigger} />
           </TabTrigger>
-          <TabTrigger name="register-patient" href="/register-patient" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="patient-profile" href="/patient-profile" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger
-            name="consent-management"
-            href="/consent-management"
-            asChild
-          >
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger
-            name="patient-documents"
-            href="/patient-documents"
-            asChild
-          >
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="clinical-notes" href="/clinical-notes" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="diagnoses" href="/diagnoses" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="medications" href="/medications" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger
-            name="appointment-details"
-            href="/appointment-details"
-            asChild
-          >
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="consultations" href="/consultations" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
           <TabTrigger name="claims" href="/claims" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="claim-detail" href="/claim-detail" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="medical-aids" href="/medical-aids" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="add-medical-aid" href="/add-medical-aid" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger
-            name="medical-aid-detail"
-            href="/medical-aid-detail"
-            asChild
-          >
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger
-            name="membership-details"
-            href="/membership-details"
-            asChild
-          >
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="documents" href="/documents" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="messages" href="/messages" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="notifications" href="/notifications" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="tasks" href="/tasks" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="reports" href="/reports" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="audit-logs" href="/audit-logs" asChild>
-            <View style={styles.hiddenRouteTrigger} />
-          </TabTrigger>
-          <TabTrigger name="users-roles" href="/users-roles" asChild>
             <View style={styles.hiddenRouteTrigger} />
           </TabTrigger>
         </CustomTabList>

@@ -123,7 +123,7 @@ export default function ConsentManagementScreen() {
               >
                 <Pressable
                   accessibilityRole="button"
-                  onPress={() => router.navigate("/patient-profile")}
+                  onPress={() => router.navigate("/patients/patient-profile")}
                   style={[styles.backButton, isMobile && styles.mobileButton]}
                 >
                   <Text style={styles.backButtonText}>‹ Patient profile</Text>

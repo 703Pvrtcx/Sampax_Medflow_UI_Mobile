@@ -213,7 +213,7 @@ export default function PatientProfileScreen() {
   function selectTab(tab: ProfileTab) {
     if (tab === "Consent") {
       router.navigate({
-        pathname: "/consent-management",
+        pathname: "/patients/consent-management",
         params: {
           patient: "Thandiwe S. Mokoena",
           patientId: "P-00012345",
@@ -226,19 +226,19 @@ export default function PatientProfileScreen() {
       return;
     }
     if (tab === "Clinical notes") {
-      router.navigate("/clinical-notes");
+      router.navigate("/appointments/clinical-notes");
       return;
     }
     if (tab === "Diagnoses") {
-      router.navigate("/diagnoses");
+      router.navigate("/appointments/diagnoses");
       return;
     }
     if (tab === "Medications") {
-      router.navigate("/medications");
+      router.navigate("/appointments/medications");
       return;
     }
     if (tab === "Documents") {
-      router.navigate("/patient-documents");
+      router.navigate("/patients/patient-documents");
       return;
     }
     setActiveTab(tab);

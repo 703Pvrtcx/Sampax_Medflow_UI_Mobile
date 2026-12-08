@@ -43,7 +43,7 @@ export default function MedicalAidDetailScreen() {
   function openMembershipVerification() {
     if (!medicalAid) return;
     router.navigate({
-      pathname: "/membership-details",
+      pathname: "/claims/membership-details",
       params: { medicalAid: medicalAid.name, code: medicalAid.code },
     });
   }
@@ -72,7 +72,7 @@ export default function MedicalAidDetailScreen() {
               </View>
               <Pressable
                 accessibilityRole="button"
-                onPress={() => router.navigate("/medical-aids")}
+                onPress={() => router.navigate("/claims/medical-aids")}
                 style={styles.backButton}
               >
                 <Text style={styles.backButtonText}>Back to Medical Aids</Text>

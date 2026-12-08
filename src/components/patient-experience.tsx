@@ -342,7 +342,7 @@ export function PatientAppointments() {
               accessibilityRole="button"
               onPress={() =>
                 router.navigate({
-                  pathname: "/appointment-details",
+                  pathname: "/appointments/appointment-details",
                   params: {
                     date: appointment.date,
                     provider: appointment.provider,

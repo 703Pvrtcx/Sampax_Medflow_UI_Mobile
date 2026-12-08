@@ -90,7 +90,7 @@ export default function MessagesScreen() {
             label="Notifications"
             large={isReceptionist}
             variant="secondary"
-            onPress={() => router.navigate("/notifications")}
+            onPress={() => router.navigate("/dashboard/notifications")}
             style={[
               styles.secondaryButton,
               isReceptionist && styles.receptionistButton,

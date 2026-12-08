@@ -38,7 +38,7 @@ export default function NotificationsScreen() {
       headerAction={
         <Pressable
           accessibilityRole="button"
-          onPress={() => router.navigate("/messages")}
+          onPress={() => router.navigate("/dashboard/messages")}
           style={styles.backButton}
         >
           <Text style={styles.backButtonText}>Back to messages</Text>

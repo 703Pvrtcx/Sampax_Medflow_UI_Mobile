@@ -70,7 +70,7 @@ export function PatientProfileRecords({
   }
 
   function navigateBack() {
-    router.navigate("/patient-profile");
+    router.navigate("/patients/patient-profile");
   }
 
   return (

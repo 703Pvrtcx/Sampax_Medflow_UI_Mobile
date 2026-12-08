@@ -639,7 +639,7 @@ export default function ConsultationsScreen() {
                     <SnapshotItem label="Last visit" value="02 Sep 2026" />
                     <Pressable
                       accessibilityRole="button"
-                      onPress={() => router.navigate("/patient-profile")}
+                      onPress={() => router.navigate("/patients/patient-profile")}
                       style={({ pressed }) => [
                         styles.patientButton,
                         pressed && styles.pressed,

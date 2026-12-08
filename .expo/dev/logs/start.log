@@ -28032,3 +28032,117 @@
 {"_e":"metro:config","_t":1796749904218,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
 {"_e":"metro:server_log","_t":1796749904829,"level":"warn","data":["Failed to download the latest version of React Native DevTools. Using a fallback version instead. Connect to the internet or check your network settings."]}
 {"_e":"expo:dev-tools-plugin:load","_t":1796749905019,"plugins":[]}
+{"_e":"metro:instantiate","_t":1796749926902,"atlas":false,"workers":3,"host":"::","port":8082}
+{"_e":"metro:bundling:started","_t":1796749930630,"id":"1","platform":"web","environment":null,"entry":"node_modules\\expo-router\\entry.js"}
+{"_e":"metro:bundling:progress","_t":1796749930632,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796749930701,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796749930842,"id":"1","progress":0.1322314049586777,"total":11,"current":4}
+{"_e":"metro:bundling:progress","_t":1796749930947,"id":"1","progress":0.1322314049586777,"total":17,"current":5}
+{"_e":"metro:bundling:progress","_t":1796749931121,"id":"1","progress":0.1322314049586777,"total":20,"current":5}
+{"_e":"metro:bundling:progress","_t":1796749931297,"id":"1","progress":0.1322314049586777,"total":20,"current":6}
+{"_e":"metro:bundling:progress","_t":1796749931399,"id":"1","progress":0.308641975308642,"total":27,"current":15}
+{"_e":"metro:bundling:progress","_t":1796749931500,"id":"1","progress":0.308641975308642,"total":45,"current":16}
+{"_e":"metro:bundling:progress","_t":1796749931651,"id":"1","progress":0.308641975308642,"total":52,"current":18}
+{"_e":"metro:bundling:progress","_t":1796749931751,"id":"1","progress":0.308641975308642,"total":167,"current":32}
+{"_e":"metro:bundling:progress","_t":1796749931858,"id":"1","progress":0.308641975308642,"total":215,"current":50}
+{"_e":"metro:bundling:progress","_t":1796749931958,"id":"1","progress":0.308641975308642,"total":273,"current":85}
+{"_e":"metro:bundling:progress","_t":1796749932058,"id":"1","progress":0.308641975308642,"total":296,"current":112}
+{"_e":"metro:bundling:progress","_t":1796749932158,"id":"1","progress":0.308641975308642,"total":323,"current":149}
+{"_e":"metro:bundling:progress","_t":1796749932261,"id":"1","progress":0.308641975308642,"total":404,"current":197}
+{"_e":"metro:bundling:progress","_t":1796749932361,"id":"1","progress":0.3250777525905129,"total":449,"current":256}
+{"_e":"metro:bundling:progress","_t":1796749932468,"id":"1","progress":0.3909540166204986,"total":475,"current":297}
+{"_e":"metro:bundling:progress","_t":1796749932569,"id":"1","progress":0.3909540166204986,"total":511,"current":317}
+{"_e":"metro:bundling:progress","_t":1796749932669,"id":"1","progress":0.4381403477666189,"total":562,"current":372}
+{"_e":"metro:bundling:progress","_t":1796749932769,"id":"1","progress":0.4697639186971342,"total":623,"current":427}
+{"_e":"metro:bundling:progress","_t":1796749932870,"id":"1","progress":0.5434050437655734,"total":662,"current":488}
+{"_e":"metro:bundling:progress","_t":1796749932970,"id":"1","progress":0.5599518719052248,"total":735,"current":550}
+{"_e":"metro:bundling:progress","_t":1796749933145,"id":"1","progress":0.6766737866525303,"total":761,"current":626}
+{"_e":"metro:bundling:progress","_t":1796749933246,"id":"1","progress":0.7154870258352648,"total":798,"current":675}
+{"_e":"metro:bundling:progress","_t":1796749933346,"id":"1","progress":0.7154870258352648,"total":873,"current":717}
+{"_e":"metro:bundling:progress","_t":1796749933477,"id":"1","progress":0.7154870258352648,"total":883,"current":734}
+{"_e":"metro:bundling:progress","_t":1796749933578,"id":"1","progress":0.7508582755962442,"total":914,"current":792}
+{"_e":"metro:bundling:progress","_t":1796749933678,"id":"1","progress":0.7508582755962442,"total":1000,"current":865}
+{"_e":"metro:bundling:progress","_t":1796749933781,"id":"1","progress":0.7508582755962442,"total":1046,"current":904}
+{"_e":"metro:bundling:progress","_t":1796749933880,"id":"1","progress":0.7508582755962442,"total":1077,"current":930}
+{"_e":"metro:bundling:progress","_t":1796749933980,"id":"1","progress":0.8002173841862189,"total":1119,"current":1001}
+{"_e":"metro:bundling:progress","_t":1796749934080,"id":"1","progress":0.8794198548100786,"total":1141,"current":1070}
+{"_e":"metro:bundling:progress","_t":1796749934180,"id":"1","progress":0.8794198548100786,"total":1214,"current":1132}
+{"_e":"metro:bundling:progress","_t":1796749934280,"id":"1","progress":0.9207037199654803,"total":1285,"current":1233}
+{"_e":"metro:bundling:progress","_t":1796749934380,"id":"1","progress":0.9675537927889333,"total":1345,"current":1323}
+{"_e":"metro:bundling:done","_t":1796749934563,"id":"1","total":1345,"ms":3932.1108}
+{"_e":"metro:client_log","_t":1796749935321,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796749935324,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796749935496,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796749942131,"level":"warn","data":["props.pointerEvents is deprecated. Use style.pointerEvents"]}
+{"_e":"metro:bundling:started","_t":1796749973648,"id":"f","platform":"web","environment":null,"entry":"node_modules\\expo-router\\entry.js"}
+{"_e":"metro:bundling:progress","_t":1796749973648,"id":"f","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796749973889,"id":"f","total":1,"ms":240.8652}
+{"_e":"metro:client_log","_t":1796749975516,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796749975516,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796749975788,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:bundling:failed","_t":1796751359662,"id":null,"message":"Unable to resolve \"C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app\\(tabs)\\appointments.tsx\" from \"src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221\"","importStack":"\u001b[1mImport stack:\u001b[22m\n\n\u001b[90m \u001b[39msrc\\app\u001b[2m (require.context)\u001b[22m\n","filename":null,"targetModuleName":"src\\app\\(tabs)\\appointments.tsx","originModulePath":"src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221"}
+{"_e":"metro:client_log","_t":1796751359702,"level":"error","data":["[UnableToResolveError: Unable to resolve module C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app\\(tabs)\\appointments.tsx from C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221: \n\nNone of these files exist:\n  * src\\app\\(tabs)\\appointments.tsx(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css|.web.css|.css)\n  * src\\app\\(tabs)\\appointments.tsx]"]}
+{"_e":"metro:bundling:failed","_t":1796751375715,"id":null,"message":"Unable to resolve \"C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app\\(tabs)\\consultations.tsx\" from \"src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221\"","importStack":"\u001b[1mImport stack:\u001b[22m\n\n\u001b[90m \u001b[39msrc\\app\u001b[2m (require.context)\u001b[22m\n","filename":null,"targetModuleName":"src\\app\\(tabs)\\consultations.tsx","originModulePath":"src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221"}
+{"_e":"metro:bundling:failed","_t":1796751375970,"id":null,"message":"Unable to resolve \"C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app\\(tabs)\\diagnoses.tsx\" from \"src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221\"","importStack":"\u001b[1mImport stack:\u001b[22m\n\n\u001b[90m \u001b[39msrc\\app\u001b[2m (require.context)\u001b[22m\n","filename":null,"targetModuleName":"src\\app\\(tabs)\\diagnoses.tsx","originModulePath":"src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221"}
+{"_e":"metro:client_log","_t":1796751379402,"level":"error","data":["[UnableToResolveError: Unable to resolve module C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app\\(tabs)\\consultations.tsx from C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221: \n\nNone of these files exist:\n  * src\\app\\(tabs)\\consultations.tsx(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css|.web.css|.css)\n  * src\\app\\(tabs)\\consultations.tsx]"]}
+{"_e":"metro:client_log","_t":1796751379403,"level":"error","data":["[UnableToResolveError: Unable to resolve module C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app\\(tabs)\\diagnoses.tsx from C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221: \n\nNone of these files exist:\n  * src\\app\\(tabs)\\diagnoses.tsx(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css|.web.css|.css)\n  * src\\app\\(tabs)\\diagnoses.tsx]"]}
+{"_e":"metro:client_log","_t":1796751380039,"level":"warn","data":["Tab trigger 'register-patient' has the href '/register-patient' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380051,"level":"warn","data":["Tab trigger 'patient-profile' has the href '/patient-profile' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380070,"level":"warn","data":["Tab trigger 'consent-management' has the href '/consent-management' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380082,"level":"warn","data":["Tab trigger 'clinical-notes' has the href '/clinical-notes' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380097,"level":"warn","data":["Tab trigger 'diagnoses' has the href '/diagnoses' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380099,"level":"warn","data":["Tab trigger 'medications' has the href '/medications' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380101,"level":"warn","data":["Tab trigger 'appointment-details' has the href '/appointment-details' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380103,"level":"warn","data":["Tab trigger 'consultations' has the href '/consultations' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380380,"level":"warn","data":["Tab trigger 'register-patient' has the href '/register-patient' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380383,"level":"warn","data":["Tab trigger 'patient-profile' has the href '/patient-profile' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380384,"level":"warn","data":["Tab trigger 'consent-management' has the href '/consent-management' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380386,"level":"warn","data":["Tab trigger 'clinical-notes' has the href '/clinical-notes' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380387,"level":"warn","data":["Tab trigger 'diagnoses' has the href '/diagnoses' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380388,"level":"warn","data":["Tab trigger 'medications' has the href '/medications' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380389,"level":"warn","data":["Tab trigger 'appointment-details' has the href '/appointment-details' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380395,"level":"warn","data":["Tab trigger 'consultations' has the href '/consultations' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380486,"level":"warn","data":["Tab trigger 'register-patient' has the href '/register-patient' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380487,"level":"warn","data":["Tab trigger 'patient-profile' has the href '/patient-profile' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380489,"level":"warn","data":["Tab trigger 'consent-management' has the href '/consent-management' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380496,"level":"warn","data":["Tab trigger 'clinical-notes' has the href '/clinical-notes' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380498,"level":"warn","data":["Tab trigger 'diagnoses' has the href '/diagnoses' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380500,"level":"warn","data":["Tab trigger 'medications' has the href '/medications' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380501,"level":"warn","data":["Tab trigger 'appointment-details' has the href '/appointment-details' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751380503,"level":"warn","data":["Tab trigger 'consultations' has the href '/consultations' which points to a +not-found route."]}
+{"_e":"metro:bundling:failed","_t":1796751387455,"id":null,"message":"Unable to resolve \"C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app\\(tabs)\\patient-documents.tsx\" from \"src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221\"","importStack":"\u001b[1mImport stack:\u001b[22m\n\n\u001b[90m \u001b[39msrc\\app\u001b[2m (require.context)\u001b[22m\n","filename":null,"targetModuleName":"src\\app\\(tabs)\\patient-documents.tsx","originModulePath":"src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221"}
+{"_e":"metro:client_log","_t":1796751389917,"level":"error","data":["[UnableToResolveError: Unable to resolve module C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app\\(tabs)\\patient-documents.tsx from C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221: \n\nNone of these files exist:\n  * src\\app\\(tabs)\\patient-documents.tsx(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css|.web.css|.css)\n  * src\\app\\(tabs)\\patient-documents.tsx]"]}
+{"_e":"metro:bundling:failed","_t":1796751393388,"id":null,"message":"Unable to resolve \"C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app\\(tabs)\\add-medical-aid.tsx\" from \"src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221\"","importStack":"\u001b[1mImport stack:\u001b[22m\n\n\u001b[90m \u001b[39msrc\\app\u001b[2m (require.context)\u001b[22m\n","filename":null,"targetModuleName":"src\\app\\(tabs)\\add-medical-aid.tsx","originModulePath":"src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221"}
+{"_e":"metro:client_log","_t":1796751398602,"level":"warn","data":["Tab trigger 'register-patient' has the href '/register-patient' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751398622,"level":"warn","data":["Tab trigger 'patient-profile' has the href '/patient-profile' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751398629,"level":"warn","data":["Tab trigger 'consent-management' has the href '/consent-management' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751398633,"level":"warn","data":["Tab trigger 'patient-documents' has the href '/patient-documents' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751398638,"level":"warn","data":["Tab trigger 'clinical-notes' has the href '/clinical-notes' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751398651,"level":"warn","data":["Tab trigger 'diagnoses' has the href '/diagnoses' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751398654,"level":"warn","data":["Tab trigger 'medications' has the href '/medications' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751398665,"level":"warn","data":["Tab trigger 'appointment-details' has the href '/appointment-details' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751398670,"level":"warn","data":["Tab trigger 'consultations' has the href '/consultations' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751398687,"level":"warn","data":["Tab trigger 'medical-aids' has the href '/medical-aids' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399134,"level":"warn","data":["Tab trigger 'register-patient' has the href '/register-patient' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399139,"level":"warn","data":["Tab trigger 'patient-profile' has the href '/patient-profile' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399154,"level":"warn","data":["Tab trigger 'consent-management' has the href '/consent-management' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399156,"level":"warn","data":["Tab trigger 'patient-documents' has the href '/patient-documents' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399161,"level":"warn","data":["Tab trigger 'clinical-notes' has the href '/clinical-notes' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399166,"level":"warn","data":["Tab trigger 'diagnoses' has the href '/diagnoses' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399168,"level":"warn","data":["Tab trigger 'medications' has the href '/medications' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399170,"level":"warn","data":["Tab trigger 'appointment-details' has the href '/appointment-details' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399172,"level":"warn","data":["Tab trigger 'consultations' has the href '/consultations' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399189,"level":"warn","data":["Tab trigger 'medical-aids' has the href '/medical-aids' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399354,"level":"warn","data":["Tab trigger 'register-patient' has the href '/register-patient' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399356,"level":"warn","data":["Tab trigger 'patient-profile' has the href '/patient-profile' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399364,"level":"warn","data":["Tab trigger 'consent-management' has the href '/consent-management' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399367,"level":"warn","data":["Tab trigger 'patient-documents' has the href '/patient-documents' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399371,"level":"warn","data":["Tab trigger 'clinical-notes' has the href '/clinical-notes' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399385,"level":"warn","data":["Tab trigger 'diagnoses' has the href '/diagnoses' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399389,"level":"warn","data":["Tab trigger 'medications' has the href '/medications' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399402,"level":"warn","data":["Tab trigger 'appointment-details' has the href '/appointment-details' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399405,"level":"warn","data":["Tab trigger 'consultations' has the href '/consultations' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399450,"level":"warn","data":["Tab trigger 'medical-aids' has the href '/medical-aids' which points to a +not-found route."]}
+{"_e":"metro:client_log","_t":1796751399615,"level":"error","data":["[UnableToResolveError: Unable to resolve module C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app\\(tabs)\\add-medical-aid.tsx from C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221: \n\nNone of these files exist:\n  * src\\app\\(tabs)\\add-medical-aid.tsx(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css|.web.css|.css)\n  * src\\app\\(tabs)\\add-medical-aid.tsx]"]}
+{"_e":"metro:bundling:failed","_t":1796751410203,"id":null,"message":"Unable to resolve \"C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app\\(tabs)\\documents.tsx\" from \"src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221\"","importStack":"\u001b[1mImport stack:\u001b[22m\n\n\u001b[90m \u001b[39msrc\\app\u001b[2m (require.context)\u001b[22m\n","filename":null,"targetModuleName":"src\\app\\(tabs)\\documents.tsx","originModulePath":"src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221"}
+{"_e":"metro:client_log","_t":1796751414832,"level":"error","data":["[UnableToResolveError: Unable to resolve module C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app\\(tabs)\\documents.tsx from C:\\Users\\Innoscentricks\\Documents\\WorkSpace\\Development\\MedFlow\\src\\app?ctx=c9915d5ced2b656047aa496292a87964b21f4221: \n\nNone of these files exist:\n  * src\\app\\(tabs)\\documents.tsx(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css|.web.css|.css)\n  * src\\app\\(tabs)\\documents.tsx]"]}

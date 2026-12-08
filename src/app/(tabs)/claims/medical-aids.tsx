@@ -45,7 +45,7 @@ export default function MedicalAidsScreen() {
               <Text style={styles.title}>Medical Aids</Text>
               <Pressable
                 accessibilityRole="button"
-                onPress={() => router.navigate("/add-medical-aid")}
+                onPress={() => router.navigate("/claims/add-medical-aid")}
                 style={styles.primaryButton}
               >
                 <Text style={styles.primaryButtonText}>+ Add medical aid</Text>
@@ -81,7 +81,7 @@ export default function MedicalAidsScreen() {
                     accessibilityLabel={`View ${aid.name} details`}
                     onPress={() =>
                       router.navigate({
-                        pathname: "/medical-aid-detail",
+                        pathname: "/claims/medical-aid-detail",
                         params: { id: String(aid.id) },
                       })
                     }

@@ -85,7 +85,7 @@ function StaffClaimsScreen() {
 
   function readClaim(claim: Claim) {
     router.navigate({
-      pathname: "/claim-detail",
+      pathname: "/claims/claim-detail",
       params: {
         claimNumber: claim.number,
         patient: claim.patientName ?? claim.patient,

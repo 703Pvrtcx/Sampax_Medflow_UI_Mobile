@@ -65,7 +65,7 @@ export default function PatientsScreen() {
                 </Text>
                 <WorkspaceButton
                   label="+ Register patient"
-                  onPress={() => router.navigate("/register-patient")}
+                  onPress={() => router.navigate("/patients/register-patient")}
                   large={isReceptionist}
                   style={[
                     styles.registerButton,
@@ -101,7 +101,7 @@ export default function PatientsScreen() {
                         styles.patientCard,
                         pressed && styles.patientCardPressed,
                       ]}
-                      onPress={() => router.navigate("/patient-profile")}
+                      onPress={() => router.navigate("/patients/patient-profile")}
                       accessibilityRole="button"
                       accessibilityLabel={`Open ${patient.name} profile`}
                     >
@@ -164,7 +164,7 @@ export default function PatientsScreen() {
                       <Pressable
                       key={patient.id}
                         style={styles.tableRow}
-                        onPress={() => router.navigate("/patient-profile")}
+                        onPress={() => router.navigate("/patients/patient-profile")}
                         accessibilityRole="button"
                       accessibilityLabel={`Open ${patient.name} profile`}
                       >

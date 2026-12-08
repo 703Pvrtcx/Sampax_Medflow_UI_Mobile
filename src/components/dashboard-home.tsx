@@ -40,12 +40,12 @@ const sampleAppointments = [
   ["16:00", "Nomsa Molefe", "Results", "Upcoming"],
 ];
 const actions = [
-  ["Register patient", "Add a patient record", "/register-patient"],
+  ["Register patient", "Add a patient record", "/patients/register-patient"],
   ["Create claim", "Start a new claim", "/claims"],
   ["Schedule appointment", "Book a patient visit", "/appointments"],
-  ["Add clinical note", "Record a consultation", "/consultations"],
-  ["Upload document", "Add a patient document", "/documents"],
-  ["View reports", "Review practice reports", "/reports"],
+  ["Add clinical note", "Record a consultation", "/appointments/consultations"],
+  ["Upload document", "Add a patient document", "/claims/documents"],
+  ["View reports", "Review practice reports", "/dashboard/reports"],
 ] as const;
 
 const roleMetrics = {
@@ -73,22 +73,22 @@ const roleMetrics = {
 const roleActions = {
   Practitioner: actions,
   "Practice Admin": [
-    ["Manage users", "Review team access", "/users-roles"],
-    ["View reports", "Review practice reports", "/reports"],
-    ["Review audit logs", "See recent activity", "/audit-logs"],
+    ["Manage users", "Review team access", "/dashboard/users-roles"],
+    ["View reports", "Review practice reports", "/dashboard/reports"],
+    ["Review audit logs", "See recent activity", "/dashboard/audit-logs"],
     ["Update practice settings", "Manage preferences", "/settings"],
   ],
   "Claims Officer": [
     ["Review claims", "Process pending claims", "/claims"],
     ["Create claim", "Start a medical claim", "/claims"],
-    ["View medical aids", "Review payer details", "/medical-aids"],
-    ["View reports", "Review claims reports", "/reports"],
+    ["View medical aids", "Review payer details", "/claims/medical-aids"],
+    ["View reports", "Review claims reports", "/dashboard/reports"],
   ],
   Receptionist: [
     ["Schedule appointment", "Book a patient visit", "/appointments"],
-    ["Register patient", "Add a patient record", "/register-patient"],
-    ["View messages", "Read patient messages", "/messages"],
-    ["View tasks", "Review assigned tasks", "/tasks"],
+    ["Register patient", "Add a patient record", "/patients/register-patient"],
+    ["View messages", "Read patient messages", "/dashboard/messages"],
+    ["View tasks", "Review assigned tasks", "/dashboard/tasks"],
   ],
 } as const;
 
